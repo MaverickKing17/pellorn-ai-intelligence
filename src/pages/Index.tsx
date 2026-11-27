@@ -40,7 +40,7 @@ const primaryTabs: TabDef[] = [
   { id: 'governance-graph', label: 'Governance Graph', icon: Network },
   { id: 'agent-registry', label: 'Agent Registry', icon: Users },
   { id: 'case-management', label: 'Case Management', icon: Scale, badge: '12' },
-  { id: 'trust-score', label: 'Trust Score™', icon: Award },
+  { id: 'trust-score', label: 'Risk Rating', icon: Award },
   { id: 'executive-exposure', label: 'Executive Exposure', icon: Briefcase },
   { id: 'board-report', label: 'Board Report', icon: FileText },
 ];

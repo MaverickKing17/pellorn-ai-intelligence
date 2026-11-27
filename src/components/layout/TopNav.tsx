@@ -1,16 +1,12 @@
-import { Shield, Menu, Power, LogIn, LogOut } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Shield, Menu, Power, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useIndustry } from '@/context/IndustryContext';
 import { useAuth } from '@/hooks/useAuth';
-import ExitStrategyButton from '@/components/dashboard/ExitStrategyButton';
 
 interface TopNavProps {
   onMenuToggle: () => void;
 }
 
 export default function TopNav({ onMenuToggle }: TopNavProps) {
-  const { config } = useIndustry();
   const { user, signOut } = useAuth();
 
   return (
@@ -31,37 +27,23 @@ export default function TopNav({ onMenuToggle }: TopNavProps) {
       </div>
 
       <div className="hidden 2xl:flex items-center gap-2">
-        {config.complianceBadges.map(b => (
-          <span
-            key={b.label}
-            className={`text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
-              b.status === 'compliant'
-                ? 'border-accent-teal/30 text-accent-teal bg-accent-teal/10'
-                : 'border-accent-amber/30 text-accent-amber bg-accent-amber/10'
-            }`}
-          >
-            {b.label}
-          </span>
-        ))}
+        <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full border border-border text-text-secondary">
+          Mapped to: OSFI E-23 · B-13 · B-10
+        </span>
       </div>
 
       <div className="flex items-center gap-3">
         <div className="hidden xl:flex items-center gap-2 whitespace-nowrap">
-          <span className="text-[11px] uppercase tracking-wider text-text-secondary">Security Health</span>
-          <span className="text-sm font-bold text-foreground">100.0%</span>
-          <div className="w-16 h-1.5 bg-border rounded-full overflow-hidden">
-            <div className="h-full w-full bg-accent-teal rounded-full" />
-          </div>
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-accent-amber">Prototype · Sample data</span>
         </div>
-
-        <ExitStrategyButton />
 
         <Button
           size="sm"
+          disabled
           className="bg-accent-red/20 text-accent-red border border-accent-red/30 hover:bg-accent-red/30 text-[11px] uppercase tracking-wider font-semibold h-7 px-3"
         >
           <Power className="w-3 h-3 mr-1" />
-          Live Kill-Switch
+          Intervention workflow (simulated)
         </Button>
 
         {user ? (
@@ -79,15 +61,8 @@ export default function TopNav({ onMenuToggle }: TopNavProps) {
             </Button>
           </>
         ) : (
-          <Button
-            asChild
-            variant="outline"
-            size="sm"
-            className="border-border text-text-secondary hover:text-foreground h-7 text-xs"
-          >
-            <Link to="/auth">
-              <LogIn className="w-3 h-3 mr-1" /> Sign In
-            </Link>
+          <Button disabled variant="outline" size="sm" className="border-border text-text-secondary h-7 text-xs">
+            Design Partner Preview
           </Button>
         )}
       </div>

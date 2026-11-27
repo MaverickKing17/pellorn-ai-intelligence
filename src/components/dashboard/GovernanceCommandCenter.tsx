@@ -1,15 +1,13 @@
 import { useState } from 'react';
 import {
-  FLEET, FINDINGS, HEAT_ROWS, RISK_CATEGORIES, INCIDENTS, INTERVENTIONS, openHighRiskFindings,
-  type Incident, type Finding,
+  FINDINGS, HEAT_ROWS, RISK_CATEGORIES,
+  type Finding,
 } from '@/data/demoGovernance';
 import {
-  ShieldCheck, Users, Scale, DollarSign, AlertTriangle, Activity,
+  ShieldCheck, Users, Scale, AlertTriangle, Activity,
   Sparkles, TrendingUp, ArrowUpRight, Building2, ChevronRight,
-  Settings, Info, Lock, KeyRound, Search, ShieldOff, FlaskConical, X,
+  Settings, Info, Lock, KeyRound, Search, ShieldOff, FlaskConical, FileText,
 } from 'lucide-react';
-import { useAuth } from '@/hooks/useAuth';
-import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
 import {
@@ -167,7 +165,7 @@ function RiskHeatMap() {
           <h3 className="text-sm font-bold text-foreground">AI Risk Heat Map</h3>
           <ScannerRulesDialog />
         </div>
-        <SimTag>Simulated data</SimTag>
+        <span className="text-[11px] font-mono text-text-secondary">Sample data · prepared for preview</span>
       </div>
       <p className="text-[11px] text-text-secondary mb-3">Select a business unit, a category, or a cell to see the findings behind it.</p>
       <div className="overflow-x-auto">
@@ -259,107 +257,41 @@ function toneDot(t: string) {
     : 'bg-accent-teal ring-accent-teal/30';
 }
 
-function IncidentDialog({ incident }: { incident: Incident }) {
-  const [actions, setActions] = useState<{ time: string; label: string }[]>([]);
-  const run = (label: string) => {
-    const time = new Date().toLocaleTimeString('en-CA', { hour12: false });
-    setActions(a => [...a, { time, label }]);
-    toast(`Simulated: ${label}`, { description: `${incident.agent} · ${incident.id} · no real system was changed` });
-  };
-  return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <button className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider px-2 py-1 rounded border border-accent-amber/50 bg-accent-amber/10 text-accent-amber hover:bg-accent-amber/20 transition-colors">
-          <Search className="w-3 h-3" /> Open incident
-        </button>
-      </DialogTrigger>
-      <DialogContent className="max-w-2xl bg-card border-border max-h-[90vh] overflow-y-auto">
-        <DialogHeader>
-          <DialogTitle className="text-foreground flex items-center gap-2 flex-wrap">
-            {incident.id} · {incident.title} <SimTag>Demonstration</SimTag>
-          </DialogTitle>
-          <DialogDescription className="text-text-secondary text-xs">
-            Simulated incident record. Actions below are demonstrations and do not change any real agent or system.
-          </DialogDescription>
-        </DialogHeader>
-        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <Field k="Agent involved" v={`${incident.agent} · ${incident.businessUnit}`} />
-          <Field k="Identified risk" v={`${incident.classification} · finding ${incident.findingId}`} />
-          <Field k="Investigation status" v={incident.status} />
-          <Field k="Responsible party" v={incident.owner} />
-          <Field k="What happened" v={incident.whatHappened} wide />
-          <Field k="Potential business impact (estimate)" v={incident.businessImpact} wide />
-          <Field k="Recommended response" v={incident.recommendedResponse} wide />
-          <Field k="Investigation outcome" v={incident.outcome} wide />
-        </dl>
-        <div>
-          <p className="text-[11px] uppercase tracking-widest text-text-secondary font-semibold mb-2">Event history</p>
-          <ol className="relative ml-2 border-l border-border space-y-2.5">
-            {[...incident.events, ...actions.map(a => ({ time: a.time, label: `Simulated action: ${a.label}`, detail: 'Demonstration only — not executed on a real system', tone: 'amber' as const, actor: 'You (demo session)' }))].map((e, i) => (
-              <li key={i} className="pl-4 relative">
-                <span className={`absolute -left-[6px] top-1.5 w-2.5 h-2.5 rounded-full ring-4 ${toneDot(e.tone)}`} />
-                <p className="text-xs text-foreground"><span className="font-mono text-text-secondary mr-2">{e.time}</span>{e.label}</p>
-                <p className="text-[11px] text-text-secondary">{e.detail} · {e.actor}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="rounded-lg border border-accent-amber/30 bg-accent-amber/5 p-3">
-          <p className="text-[11px] uppercase tracking-widest text-accent-amber font-semibold mb-2">Intervention options · simulated</p>
-          <div className="flex flex-wrap gap-2">
-            {INTERVENTIONS.map(a => (
-              <Button key={a.id} size="sm" variant="outline" className="h-7 text-xs border-border" onClick={() => run(a.label)}>
-                {a.id === 'quarantine' ? <ShieldOff className="w-3 h-3 mr-1" /> : null}{a.label}
-              </Button>
-            ))}
-          </div>
-        </div>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-function Field({ k, v, wide }: { k: string; v: string; wide?: boolean }) {
-  return (
-    <div className={wide ? 'sm:col-span-2' : ''}>
-      <dt className="text-[11px] uppercase tracking-wider text-text-secondary font-semibold">{k}</dt>
-      <dd className="text-foreground mt-0.5 leading-relaxed">{v}</dd>
-    </div>
-  );
-}
-
+const timeline: Array<{ time: string; label: string; detail: string; tone: string; action?: 'investigate' | 'isolate' }> = [
+  { time: '10:43:02', label: 'Prompt Injection Attempt', detail: 'PayrollAgent · payload pattern match', tone: 'amber', action: 'investigate' },
+  { time: '10:43:04', label: 'PII Access Attempt', detail: 'Attempt to read SIN field · ca.pii.sin.v2', tone: 'red', action: 'isolate' },
+  { time: '10:43:05', label: 'Risk Score Increased', detail: '42 → 67 · drift threshold exceeded', tone: 'amber' },
+  { time: '10:43:06', label: 'Recommended action', detail: 'Suspend tool calls (simulated)', tone: 'red' },
+  { time: '10:43:07', label: 'Simulated outcome', detail: 'Agent flagged for restriction, pending human approval', tone: 'red' },
+  { time: '10:43:09', label: 'Simulated outcome', detail: 'Access blocked in this scenario', tone: 'teal' },
+];
 function IncidentTimeline() {
   return (
     <div className="bg-card border border-border rounded-xl p-5 h-full">
       <div className="flex items-start justify-between mb-4 gap-2">
         <div>
-          <h3 className="text-sm font-bold text-foreground">Intervention Centre</h3>
-          <p className="text-[11px] text-text-secondary">Open incidents and their recorded history</p>
+          <h3 className="text-sm font-bold text-foreground">Sample Incident Timeline — simulated scenario</h3>
+          <p className="text-[11px] text-text-secondary uppercase tracking-widest">INC-2026-0431 · PayrollAgent</p>
         </div>
-        <SimTag />
+        <span className={`shrink-0 text-[10.5px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded border ${tonePill('amber')}`}>Simulated</span>
       </div>
-      <div className="space-y-4">
-        {INCIDENTS.map(inc => (
-          <div key={inc.id} className="border border-border rounded-lg p-3 bg-surface-raised">
-            <div className="flex items-start justify-between gap-2 mb-2">
-              <div className="min-w-0">
-                <p className="text-xs font-semibold text-foreground">{inc.title}</p>
-                <p className="text-[11px] text-text-secondary font-mono">{inc.id} · {inc.agent}</p>
-              </div>
-              <span className={`shrink-0 text-[10.5px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded border ${tonePill('amber')}`}>{inc.status}</span>
+      <ol className="relative ml-3 border-l border-border space-y-3">
+        {timeline.map((t, i) => (
+          <li key={i} className="pl-4 relative">
+            <span className={`absolute -left-[7px] top-1.5 w-3 h-3 rounded-full ring-4 ${toneDot(t.tone)}`} />
+            <div className="flex items-center gap-3 flex-wrap">
+              <span className="font-mono text-[11px] text-text-secondary tabular-nums">{t.time}</span>
+              <span className="text-xs text-foreground font-semibold">{t.label}</span>
+              {t.action && (
+                <button disabled title="Disabled in prototype" className="ml-auto inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded border border-border text-text-secondary opacity-60 cursor-not-allowed">
+                  {t.action === 'investigate' ? <><Search className="w-3 h-3" /> Investigate</> : <><ShieldOff className="w-3 h-3" /> Isolate Agent</>}
+                </button>
+              )}
             </div>
-            <ol className="relative ml-2 border-l border-border space-y-1.5 mb-3">
-              {inc.events.slice(0, 3).map((e, i) => (
-                <li key={i} className="pl-3 relative">
-                  <span className={`absolute -left-[5px] top-1.5 w-2 h-2 rounded-full ${toneDot(e.tone)}`} />
-                  <p className="text-[11px] text-foreground"><span className="font-mono text-text-secondary mr-1.5">{e.time}</span>{e.label}</p>
-                </li>
-              ))}
-            </ol>
-            <IncidentDialog incident={inc} />
-          </div>
+            <p className="text-[11px] text-text-secondary mt-0.5">{t.detail}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   );
 }
@@ -382,6 +314,14 @@ const orgUnits = [
     bu: 'Insurance', count: 41, color: 'accent-purple',
     agents: ['ClaimsCopilot', 'Underwriting AI', 'Fraud Detection'],
   },
+  {
+    bu: 'Customer Support', count: 47, color: 'accent-blue',
+    agents: ['Support Copilot', 'Chat Triage', 'Complaints AI'],
+  },
+  {
+    bu: 'Operations / HR', count: 32, color: 'accent-teal',
+    agents: ['PayrollAgent', 'HR Helpdesk', 'Onboarding AI'],
+  },
 ];
 
 function OrgChart() {
@@ -400,7 +340,7 @@ function OrgChart() {
         </div>
         <div className="w-px h-5 bg-border" />
       </div>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
         {orgUnits.map(u => (
           <div key={u.bu} className="bg-surface-raised border border-border rounded-lg p-3">
             <div className="flex items-center justify-between mb-2">
@@ -423,79 +363,52 @@ function OrgChart() {
 
 /* ---------------- NARRATIVE ---------------- */
 function NarrativeEngine() {
-  const high = openHighRiskFindings();
-  const sections = [
-    { title: 'What Happened', tag: 'Simulated findings', body: `In the demonstration period, ${INCIDENTS.length} incidents were recorded: ${INCIDENTS.map(i => `${i.title} (${i.id})`).join('; ')}.` },
-    { title: 'Business Impact', tag: 'Estimated exposure', body: 'Potential privacy exposure of employee identifiers and one unreviewed credit decision. No confirmed data loss or financial loss is recorded; impact is an estimate.' },
-    { title: 'Actions Taken', tag: 'Recorded actions', body: 'One request was blocked by policy (simulated) and both incidents were assigned to owners. No quarantine or permission change has been recorded.' },
-    { title: 'Outstanding Risks', tag: 'Recommended actions', body: `${high.length} high-risk findings remain open, including ${high.slice(0, 2).map(f => f.id).join(' and ')}. Recommended: add a human approval step for decision write-backs and narrow HR data scopes.` },
-  ];
   return (
     <div className="bg-card border border-border rounded-xl p-5 h-full">
-      <div className="flex items-center justify-between mb-1 gap-2 flex-wrap">
+      <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
         <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-accent-purple bg-accent-purple/10 border border-accent-purple/30 px-2 py-0.5 rounded-full">
-          <Sparkles className="w-3 h-3" /> Executive Narrative Engine
+          <Sparkles className="w-3 h-3" /> Executive Summary (sample)
         </span>
-        <SimTag />
       </div>
-      <p className="text-[11px] text-text-secondary mb-3">Summary drawn only from the records on this page. Template text — not AI-verified conclusions.</p>
-      <div className="space-y-3">
-        {sections.map(s => (
-          <section key={s.title} className="border-l-2 border-accent-teal/40 pl-3">
-            <div className="flex items-center justify-between gap-2">
-              <h4 className="text-xs font-bold text-foreground">{s.title}</h4>
-              <span className="text-[10.5px] uppercase tracking-wider text-text-secondary">{s.tag}</span>
-            </div>
-            <p className="text-xs text-foreground/85 leading-relaxed mt-1">{s.body}</p>
-          </section>
-        ))}
-      </div>
+      <p className="text-xs text-foreground/90 leading-relaxed">
+        Sample summary: 284 agents inventoried across six business units. Seven agents carry elevated risk ratings in this scenario, including three simulated PII-access events. Identity and permission findings are summarized for review. Framework mapping shown for OSFI E-23, B-13 and B-10 is illustrative and does not constitute a compliance assessment.
+      </p>
     </div>
   );
 }
 
 /* ---------------- LAYOUT ---------------- */
 export default function GovernanceCommandCenter() {
-  const { user } = useAuth();
-  const highOpen = openHighRiskFindings().length;
   return (
     <div className="space-y-5">
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold text-foreground tracking-tight">AI Governance Command Center</h2>
-          <p className="text-xs text-text-secondary">Discover → Assess → Control → Evidence, across your AI agents</p>
+          <p className="text-xs text-text-secondary">Prototype preview of AI agent oversight — sample data.</p>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono text-text-secondary uppercase tracking-wider">Region: CA-Central (planned)</span>
-          <SimTag>Simulated data</SimTag>
-        </div>
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-accent-teal bg-accent-teal/10 border border-accent-teal/30 px-2 py-1 rounded-full">
+          Sample tenant · Canada Central (illustrative)
+        </span>
       </div>
 
-      {!user && (
-        <div className="bg-accent-amber/10 border border-accent-amber/30 rounded-xl p-3 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <AlertTriangle className="w-4 h-4 text-accent-amber shrink-0" />
-            <p className="text-xs text-foreground">Sign in to bind governance actions to your account & industry profile.</p>
-          </div>
-          <Button asChild size="sm" className="bg-accent-teal hover:bg-accent-teal-lt text-foreground text-xs h-7">
-            <Link to="/auth">Sign In</Link>
-          </Button>
+      <div className="bg-accent-amber/10 border border-accent-amber/30 rounded-xl p-3 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <AlertTriangle className="w-4 h-4 text-accent-amber shrink-0" />
+          <p className="text-xs text-foreground">Interactive prototype — all agents, metrics and incidents shown are simulated sample data.</p>
         </div>
-      )}
+        <Button size="sm" disabled variant="outline" className="text-xs h-7 border-border">Design Partner Preview</Button>
+      </div>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
-        <KpiCard label="Governance Score" value="92/100" status="Simulated" statusTone="blue" sub="Weighted index" icon={ShieldCheck} accent="teal"
-          tooltip="Illustrative composite of the Trust Score inputs (behaviour, identity, control mapping, prompt safety, data handling). Scope: all registered agents. Source: simulated data." />
-        <KpiCard label="Registered Agents" value={String(FLEET.registered)} status={`${FLEET.businessUnits} BUs`} statusTone="blue" sub={`${FLEET.activelyMonitored} actively monitored`} icon={Users} accent="blue"
-          tooltip={`Agents discovered and recorded in the registry, in any state. ${FLEET.activelyMonitored} of them are in production and actively monitored for this tenant (shown in the sidebar). Source: simulated data.`} />
-        <KpiCard label="Est. Regulatory Exposure" value="$3.4M" status="Estimate" statusTone="amber" sub="if unmitigated" icon={Scale} accent="amber"
-          tooltip="Illustrative estimate of potential penalties if open findings were left unmitigated. Not a legal assessment. Scope: open findings. Source: simulated data." />
-        <KpiCard label="Open High-Risk Findings" value={String(highOpen)} status="Open" statusTone="red" sub={`of ${FINDINGS.length} findings`} icon={AlertTriangle} accent="red"
-          tooltip="Findings rated High severity that are Open or Under Review. Scope: all registered agents. Source: simulated data — see the heat map for details." />
-        <KpiCard label="Agents with Findings" value={String(new Set(FINDINGS.map(f => f.agent)).size)} status="Review" statusTone="amber" sub="any severity" icon={Activity} accent="amber"
-          tooltip="Distinct agents that have at least one open or in-review finding. Source: simulated data." />
-        <KpiCard label="Open Incidents" value={String(INCIDENTS.length)} status="Investigate" statusTone="red" sub="Intervention Centre" icon={Search} accent="red"
-          tooltip="Incidents not yet closed. Open one in the Intervention Centre to see its history. Source: simulated data." />
+      <div>
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
+          <KpiCard label="Sample governance score" value="92/100" sub="illustrative" icon={ShieldCheck} accent="teal" />
+          <KpiCard label="Agents inventoried (sample)" value="284" sub="6 business units" icon={Users} accent="blue" />
+          <KpiCard label="Open governance gaps (sample)" value="12" icon={Scale} accent="amber" />
+          <KpiCard label="Evidence readiness (sample)" value="18" sub="packs" icon={FileText} accent="teal" />
+          <KpiCard label="High-risk agents (sample)" value="7" sub="review recommended" icon={AlertTriangle} accent="red" />
+          <KpiCard label="Open cases (sample)" value="12" icon={Activity} accent="blue" />
+        </div>
+        <p className="text-[11px] text-text-secondary mt-2">Scores and ratings in this prototype are illustrative. Scoring methodology will be validated with design partners.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -509,9 +422,9 @@ export default function GovernanceCommandCenter() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <CtaCard icon={Users} title="Agent Registry" desc="Discover: every agent, its owner, identity, tools and findings." />
-        <CtaCard icon={TrendingUp} title="Executive Exposure" desc="Assess: illustrative regulatory, privacy and operational exposure." />
-        <CtaCard icon={Building2} title="Digital Twin Mode" desc="Simulate the AI workforce 30 / 90 / 365 days forward." />
+        <CtaCard icon={Users} title="Agent Registry" desc="Inspect every agent's identity, ownership, permissions and risk rating." />
+        <CtaCard icon={TrendingUp} title="Executive Exposure" desc="Governance gaps and evidence readiness, in board-ready form (sample)." />
+        <CtaCard icon={Building2} title="Scenario Preview (concept)" desc="Simulate the AI workforce 30 / 90 / 365 days forward." />
       </div>
     </div>
   );
