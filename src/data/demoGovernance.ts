@@ -42,11 +42,11 @@ export const openHighRiskFindings = () =>
 export interface HeatRow { dept: string; agents: number; risks: ('H' | 'M' | 'L')[] }
 export const HEAT_ROWS: HeatRow[] = [
   { dept: 'Wealth Management', agents: 38, risks: ['L', 'L', 'L', 'M', 'L'] },
-  { dept: 'Retail Banking', agents: 72, risks: ['M', 'L', 'M', 'M', 'L'] },
-  { dept: 'Lending', agents: 54, risks: ['H', 'L', 'H', 'L', 'L'] },
-  { dept: 'Insurance / Claims', agents: 41, risks: ['L', 'L', 'L', 'L', 'M'] },
-  { dept: 'Customer Support', agents: 47, risks: ['M', 'H', 'L', 'L', 'L'] },
-  { dept: 'Operations / HR', agents: 32, risks: ['L', 'H', 'L', 'L', 'L'] },
+  { dept: 'Retail Banking', agents: 72, risks: ['M', 'M', 'L', 'M', 'L'] },
+  { dept: 'Lending', agents: 54, risks: ['H', 'M', 'H', 'M', 'L'] },
+  { dept: 'Insurance / Claims', agents: 41, risks: ['M', 'L', 'M', 'L', 'M'] },
+  { dept: 'Customer Support', agents: 47, risks: ['M', 'H', 'M', 'L', 'M'] },
+  { dept: 'Operations / HR', agents: 32, risks: ['L', 'L', 'M', 'L', 'L'] },
 ];
 
 export interface IncidentEvent {

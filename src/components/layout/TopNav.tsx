@@ -40,7 +40,7 @@ export default function TopNav({ onMenuToggle }: TopNavProps) {
         <Button
           size="sm"
           disabled
-          className="bg-accent-red/20 text-accent-red border border-accent-red/30 hover:bg-accent-red/30 text-[11px] uppercase tracking-wider font-semibold h-7 px-3"
+          className="bg-muted text-muted-foreground border border-border hover:bg-muted disabled:opacity-60 disabled:cursor-not-allowed text-[11px] uppercase tracking-wider font-semibold h-7 px-3"
         >
           <Power className="w-3 h-3 mr-1" />
           Intervention workflow (simulated)

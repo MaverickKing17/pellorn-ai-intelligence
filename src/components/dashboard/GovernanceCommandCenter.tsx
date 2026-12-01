@@ -424,7 +424,7 @@ export default function GovernanceCommandCenter() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <CtaCard icon={Users} title="Agent Registry" desc="Inspect every agent's identity, ownership, permissions and risk rating." />
         <CtaCard icon={TrendingUp} title="Executive Exposure" desc="Governance gaps and evidence readiness, in board-ready form (sample)." />
-        <CtaCard icon={Building2} title="Scenario Preview (concept)" desc="Simulate the AI workforce 30 / 90 / 365 days forward." />
+        <CtaCard icon={Building2} title="Scenario Preview (concept)" desc="Explore how the agent workforce could change over time." />
       </div>
     </div>
   );
