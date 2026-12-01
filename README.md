@@ -52,7 +52,7 @@ Pellorn is in market validation. The next step is design-partner discovery with 
 
 ## About
 
-Built by Dwayne Benjamin as an individual product-development project. Pellorn is a prototype in development, not an operating company with customers.
+Built as an individual product-development project. Pellorn is a prototype in development, not an operating company with customers.
 
 ## Disclaimer
 
