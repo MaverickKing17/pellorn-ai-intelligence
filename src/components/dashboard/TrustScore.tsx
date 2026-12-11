@@ -2,14 +2,14 @@ import { ShieldCheck, Fingerprint, Scale, MessageSquareWarning, Database, Award 
 
 const FORMULA = [
   { label: 'Behavior Consistency', weight: 30, score: 94, icon: ShieldCheck, desc: 'Deviation from baseline call rate, tool mix, and time-of-day patterns.' },
-  { label: 'Identity Integrity', weight: 25, score: 99, icon: Fingerprint, desc: 'Certificate validity, rotation cadence, and signed-tool attestation.' },
+  { label: 'Identity Integrity', weight: 25, score: 99, icon: Fingerprint, desc: 'Sample identity-record completeness and permission signals.' },
   { label: 'Framework Mapping (illustrative)', weight: 20, score: 91, icon: Scale, desc: 'Illustrative mapping to OSFI E-23, B-13, B-10 and PIPEDA.' },
-  { label: 'Prompt Safety', weight: 15, score: 88, icon: MessageSquareWarning, desc: 'Injection, jailbreak, and adversarial token detection rate.' },
-  { label: 'Data Handling', weight: 10, score: 96, icon: Database, desc: 'PII redaction success, residency, encryption-in-transit posture.' },
+  { label: 'Prompt Safety', weight: 15, score: 88, icon: MessageSquareWarning, desc: 'Sample injection and jailbreak scenario signals.' },
+  { label: 'Data Handling', weight: 10, score: 96, icon: Database, desc: 'Sample data-handling, residency and encryption design targets.' },
 ];
 
 const tiers = [
-  { label: '85 – 100 · Trusted', tone: 'bg-accent-teal/15 text-accent-teal border-accent-teal/40' },
+  { label: '85 – 100 · Lower Risk', tone: 'bg-accent-teal/15 text-accent-teal border-accent-teal/40' },
   { label: '60 – 84 · Monitor', tone: 'bg-accent-amber/15 text-accent-amber border-accent-amber/40' },
   { label: '0 – 59 · Restricted', tone: 'bg-accent-red/15 text-accent-red border-accent-red/40' },
 ];
@@ -28,7 +28,7 @@ export default function TrustScore() {
         <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
           Risk Rating (sample)
         </h2>
-        <p className="text-xs text-text-secondary">An illustrative 0–100 rating model (concept) combining behavior, identity, compliance, prompt safety and data handling.</p>
+        <p className="text-xs text-text-secondary">An illustrative 0–100 rating model (concept) combining behavior, identity, framework mapping, prompt safety and data handling.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">

@@ -4,7 +4,7 @@ import {
   ChevronDown, ChevronRight, Search, Award, Filter, Download,
 } from 'lucide-react';
 
-type Status = 'Trusted' | 'Monitor' | 'Elevated' | 'Restricted';
+type Status = 'Lower Risk' | 'Monitor' | 'Elevated' | 'Restricted';
 type Cert = 'Evidence ready' | 'Review recommended' | 'Restricted' | 'Gap identified (sample)';
 
 interface Agent {
@@ -21,10 +21,10 @@ interface Agent {
 
 const agents: Agent[] = [
   {
-    id: 'agt-001', name: 'UnderwriterGPT', dept: 'Lending', trust: 97, status: 'Trusted', cert: 'Evidence ready', lastAudit: 'Sample snapshot',
+    id: 'agt-001', name: 'UnderwriterGPT', dept: 'Lending', trust: 97, status: 'Lower Risk', cert: 'Evidence ready', lastAudit: 'Sample snapshot',
     identity: {
-      certificate: 'CN=underwriter.bastion.ca · SHA-256:9F:3A:…:E1',
-      issuer: 'Pellorn Internal CA · Entra ID',
+      certificate: 'Sample identity record · not a real certificate',
+      issuer: 'Illustrative — no live Entra connection',
       roles: ['lending.underwrite.read', 'risk.model.score'],
       tools: ['credit-bureau.read', 'osfi.policy.query', 'collateral.valuation'],
       data: ['Customer Tier 2', 'Loan Book (read)', 'Risk Models'],
@@ -34,8 +34,8 @@ const agents: Agent[] = [
   {
     id: 'agt-002', name: 'ClaimsCopilot', dept: 'Insurance / Claims', trust: 84, status: 'Monitor', cert: 'Evidence ready', lastAudit: 'Sample snapshot',
     identity: {
-      certificate: 'CN=claims.bastion.ca · SHA-256:21:8B:…:7C',
-      issuer: 'Pellorn Internal CA · Entra ID',
+      certificate: 'Sample identity record · not a real certificate',
+      issuer: 'Illustrative — no live Entra connection',
       roles: ['claims.review', 'claims.summarize'],
       tools: ['claims-db.read', 'medical-records.read', 'fraud.score'],
       data: ['Customer Tier 2', 'Claims History', 'Medical (redacted)'],
@@ -45,8 +45,8 @@ const agents: Agent[] = [
   {
     id: 'agt-003', name: 'SupportAI', dept: 'Retail Banking', trust: 63, status: 'Elevated', cert: 'Review recommended', lastAudit: 'Sample snapshot',
     identity: {
-      certificate: 'CN=support.bastion.ca · SHA-256:55:11:…:9A',
-      issuer: 'Pellorn Internal CA · Entra ID',
+      certificate: 'Sample identity record · not a real certificate',
+      issuer: 'Illustrative — no live Entra connection',
       roles: ['support.chat', 'kb.read'],
       tools: ['customer.lookup', 'ticket.create', 'kb.search'],
       data: ['Customer Tier 1', 'Knowledge Base'],
@@ -56,19 +56,19 @@ const agents: Agent[] = [
   {
     id: 'agt-004', name: 'PayrollAgent', dept: 'Operations / HR', trust: 42, status: 'Restricted', cert: 'Gap identified (sample)', lastAudit: 'Sample snapshot',
     identity: {
-      certificate: 'CN=payroll.bastion.ca · SHA-256:F0:22:…:31',
-      issuer: 'Pellorn Internal CA · Entra ID',
+      certificate: 'Sample identity record · not a real certificate',
+      issuer: 'Illustrative — no live Entra connection',
       roles: ['payroll.read', 'payroll.process'],
       tools: ['hrms.read', 'bank.transfer (suspended)'],
       data: ['Employee PII (frozen)', 'Payroll Ledger (read-only)'],
     },
-    behavior: { normal: '40 calls/hr · 2 tools', current: '0 calls/hr · 0 tools', trend: 'quarantined', deviation: 0.94, prompts: 18, toolCalls: 0 },
+    behavior: { normal: '40 calls/hr · 2 tools', current: '0 calls/hr · 0 tools', trend: 'flagged for review', deviation: 0.94, prompts: 18, toolCalls: 0 },
   },
   {
-    id: 'agt-005', name: 'PortfolioAdvisor', dept: 'Wealth Management', trust: 91, status: 'Trusted', cert: 'Evidence ready', lastAudit: 'Sample snapshot',
+    id: 'agt-005', name: 'PortfolioAdvisor', dept: 'Wealth Management', trust: 91, status: 'Lower Risk', cert: 'Evidence ready', lastAudit: 'Sample snapshot',
     identity: {
-      certificate: 'CN=advisor.bastion.ca · SHA-256:7D:9C:…:44',
-      issuer: 'Pellorn Internal CA · Entra ID',
+      certificate: 'Sample identity record · not a real certificate',
+      issuer: 'Illustrative — no live Entra connection',
       roles: ['portfolio.read', 'portfolio.rebalance'],
       tools: ['market.data', 'portfolio.api', 'tax.calc'],
       data: ['Client Tier 3', 'Portfolio Positions', 'Market Data'],
@@ -78,7 +78,7 @@ const agents: Agent[] = [
 ];
 
 const statusTone: Record<Status, string> = {
-  Trusted: 'bg-accent-teal/15 text-accent-teal border-accent-teal/40',
+  'Lower Risk': 'bg-accent-teal/15 text-accent-teal border-accent-teal/40',
   Monitor: 'bg-accent-blue/15 text-accent-blue border-accent-blue/40',
   Elevated: 'bg-accent-amber/15 text-accent-amber border-accent-amber/40',
   Restricted: 'bg-accent-red/15 text-accent-red border-accent-red/40',
@@ -121,11 +121,11 @@ export default function AgentRegistry() {
             <Search className="w-3.5 h-3.5 text-text-muted-custom" />
             <input className="bg-transparent text-xs outline-none w-full text-foreground placeholder:text-text-muted-custom" placeholder="Search by name, unit or status…" value={query} onChange={e => setQuery(e.target.value)} aria-label="Search sample agents" />
           </div>
-          <button className="h-9 px-3 rounded-lg border border-border text-xs text-text-secondary hover:text-foreground inline-flex items-center gap-1.5">
-            <Filter className="w-3.5 h-3.5" /> Filter
+          <button disabled className="h-9 px-3 rounded-lg border border-border text-xs text-text-secondary inline-flex items-center gap-1.5 disabled:opacity-60">
+            <Filter className="w-3.5 h-3.5" /> Filter (concept)
           </button>
-          <button className="h-9 px-3 rounded-lg border border-border text-xs text-text-secondary hover:text-foreground inline-flex items-center gap-1.5">
-            <Download className="w-3.5 h-3.5" /> Export
+          <button disabled className="h-9 px-3 rounded-lg border border-border text-xs text-text-secondary inline-flex items-center gap-1.5 disabled:opacity-60">
+            <Download className="w-3.5 h-3.5" /> Export (concept)
           </button>
         </div>
       </div>
@@ -177,7 +177,7 @@ export default function AgentRegistry() {
                       <ShieldCheck className="w-4 h-4 text-accent-teal" />
                       <h4 className="text-xs font-bold uppercase tracking-widest text-foreground">Agent Identity</h4>
                     </div>
-                    <DetailRow icon={Key} label="Cryptographic Certificate" value={a.identity.certificate} mono />
+                    <DetailRow icon={Key} label="Identity Record (sample)" value={a.identity.certificate} mono />
                     <DetailRow icon={Award} label="Issuer" value={a.identity.issuer} />
                     <DetailRow icon={ShieldCheck} label="Assigned Roles" value={a.identity.roles.join(' · ')} mono />
                     <DetailRow icon={Wrench} label="Tool Permissions" value={a.identity.tools.join(' · ')} mono />
@@ -190,11 +190,11 @@ export default function AgentRegistry() {
                       <h4 className="text-xs font-bold uppercase tracking-widest text-foreground">Behavior Profile</h4>
                     </div>
                     <DetailRow label="Normal Activity" value={a.behavior.normal} mono />
-                    <DetailRow label="Current Activity" value={a.behavior.current} mono />
+                    <DetailRow label="Sample Activity" value={a.behavior.current} mono />
                     <DetailRow label="Risk Trend" value={a.behavior.trend.toUpperCase()} />
                     <DetailRow label="Deviation Score" value={`${(a.behavior.deviation * 100).toFixed(0)}%`} mono />
-                    <DetailRow label="Prompt History" value={`${a.behavior.prompts.toLocaleString()} prompts (24h)`} mono />
-                    <DetailRow label="Tool History" value={`${a.behavior.toolCalls.toLocaleString()} tool calls (24h)`} mono />
+                    <DetailRow label="Prompt History" value={`${a.behavior.prompts.toLocaleString()} prompts (sample 24h)`} mono />
+                    <DetailRow label="Tool History" value={`${a.behavior.toolCalls.toLocaleString()} tool calls (sample 24h)`} mono />
                   </div>
                 </div>
               )}

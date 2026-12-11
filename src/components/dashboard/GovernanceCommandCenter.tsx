@@ -378,7 +378,7 @@ function NarrativeEngine() {
 }
 
 /* ---------------- LAYOUT ---------------- */
-export default function GovernanceCommandCenter() {
+export default function GovernanceCommandCenter({ onNavigate }: { onNavigate?: (tab: string) => void }) {
   return (
     <div className="space-y-5">
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-3">
@@ -422,27 +422,33 @@ export default function GovernanceCommandCenter() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        <CtaCard icon={Users} title="Agent Registry" desc="Inspect every agent's identity, ownership, permissions and risk rating." />
-        <CtaCard icon={TrendingUp} title="Executive Exposure" desc="Governance gaps and evidence readiness, in board-ready form (sample)." />
+        <CtaCard icon={Users} title="Agent Registry" desc="Inspect every agent's identity, ownership, permissions and risk rating." onClick={() => onNavigate?.('agent-registry')} />
+        <CtaCard icon={TrendingUp} title="Executive Exposure" desc="Governance gaps and evidence readiness, in board-ready form (sample)." onClick={() => onNavigate?.('executive-exposure')} />
         <CtaCard icon={Building2} title="Scenario Preview (concept)" desc="Explore how the agent workforce could change over time." />
       </div>
     </div>
   );
 }
 
-function CtaCard({ icon: Icon, title, desc }: { icon: any; title: string; desc: string }) {
-  return (
-    <div className="bg-card border border-border rounded-xl p-4 flex items-start gap-3 hover:border-accent-teal/40 transition-colors group ">
+function CtaCard({ icon: Icon, title, desc, onClick }: { icon: any; title: string; desc: string; onClick?: () => void }) {
+  const content = (
+    <>
       <div className="w-9 h-9 rounded-lg bg-accent-teal/10 border border-accent-teal/30 flex items-center justify-center shrink-0">
         <Icon className="w-4 h-4 text-accent-teal" />
       </div>
       <div className="flex-1">
         <div className="flex items-center justify-between">
           <p className="text-sm font-bold text-foreground">{title}</p>
-          <ArrowUpRight className="w-4 h-4 text-text-secondary group-hover:text-accent-teal transition-colors" />
+          {onClick && <ArrowUpRight className="w-4 h-4 text-text-secondary group-hover:text-accent-teal transition-colors" />}
         </div>
         <p className="text-[11px] text-text-secondary mt-1 leading-relaxed">{desc}</p>
       </div>
-    </div>
+    </>
+  );
+  if (!onClick) return <div className="bg-card border border-border rounded-xl p-4 flex items-start gap-3">{content}</div>;
+  return (
+    <button type="button" onClick={onClick} className="bg-card border border-border rounded-xl p-4 flex items-start gap-3 text-left hover:border-accent-teal/40 transition-colors group">
+      {content}
+    </button>
   );
 }

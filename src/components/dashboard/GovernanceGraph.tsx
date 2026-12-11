@@ -50,15 +50,15 @@ const kpis = [
   { label: 'Connected Applications', value: '41', icon: Cpu, color: 'text-text-secondary' },
   { label: 'Governance Relationships', value: '8,921', icon: GitBranch, color: 'text-blue-300' },
   { label: 'High Risk Relationships', value: '27', icon: AlertTriangle, color: 'text-accent-red' },
-  { label: 'Open Governance Cases', value: '47', icon: Briefcase, color: 'text-accent-amber' },
+  { label: 'Open Governance Cases', value: '12', icon: Briefcase, color: 'text-accent-amber' },
   { label: 'Graph Coverage', value: '92%', icon: ScanLine, color: 'text-teal-300' },
 ];
 
 const views = [
   { id: 'identity',    label: 'Identity View',    icon: KeyRound,   desc: 'Humans · Groups · Roles · Agents' },
-  { id: 'risk',        label: 'Risk View',        icon: AlertTriangle, desc: 'Agents · Trust · Cases · Risk' },
-  { id: 'compliance',  label: 'Compliance View',  icon: ShieldAlert,desc: 'Agents · Evidence · Certs · Regs' },
-  { id: 'executive',   label: 'Executive View',   icon: Briefcase,  desc: 'BU · Exposure · Trust · Cases' },
+  { id: 'risk',        label: 'Risk View',        icon: AlertTriangle, desc: 'Agents · Risk Rating · Cases · Risk' },
+  { id: 'compliance',  label: 'Evidence View',  icon: ShieldAlert,desc: 'Agents · Evidence · Readiness · Frameworks' },
+  { id: 'executive',   label: 'Executive View',   icon: Briefcase,  desc: 'BU · Exposure · Risk Rating · Cases' },
   { id: 'application', label: 'Application View', icon: Cpu,        desc: 'Agents · Apps · Data Sources' },
   { id: 'board',       label: 'Board View',       icon: FileText,   desc: 'High-Risk · Cases · Reg · Trends' },
 ];
@@ -68,8 +68,8 @@ const baseNodes: GNode[] = [
   // Identity chain
   { id: 'h-vp',    label: 'VP Credit Risk',      sub: 'J. Mercer',         kind: 'human',      x: 90,  y: 90,  meta: 'Owner · Privileged' },
   { id: 'd-lend',  label: 'Lending Department',  sub: '142 staff',         kind: 'department', x: 260, y: 90 },
-  { id: 'g-lend',  label: 'Lending-AI-Agents',   sub: 'Entra Group',       kind: 'group',      x: 430, y: 90 },
-  { id: 'a-und',   label: 'UnderwriterGPT',      sub: 'Sample agent', kind: 'agent',      x: 620, y: 200, meta: 'Evidence ready · Trust 97' },
+  { id: 'g-lend',  label: 'Lending-AI-Agents',   sub: 'Entra Group (sample)',       kind: 'group',      x: 430, y: 90 },
+  { id: 'a-und',   label: 'UnderwriterGPT',      sub: 'Sample agent', kind: 'agent',      x: 620, y: 200, meta: 'Evidence ready · Risk Rating 97 (sample)' },
 
   // Apps + data
   { id: 'ap-cred', label: 'Credit Decision API', sub: 'Internal',          kind: 'app',        x: 850, y: 110 },
@@ -86,12 +86,12 @@ const baseNodes: GNode[] = [
   // At-risk path — PayrollAgent
   { id: 'h-hr',    label: 'HR Systems Lead',     sub: 'M. Chen',           kind: 'human',      x: 90,  y: 500 },
   { id: 'd-hr',    label: 'HR Department',       sub: '78 staff',          kind: 'department', x: 260, y: 500 },
-  { id: 'a-pay',   label: 'PayrollAgent',        sub: 'Quarantined',       kind: 'agent',      x: 470, y: 550, meta: 'Trust 42' },
+  { id: 'a-pay',   label: 'PayrollAgent',        sub: 'Flagged for review',       kind: 'agent',      x: 470, y: 550, meta: 'Risk Rating 42 (sample)' },
   { id: 'ds-pay',  label: 'Payroll Database',    sub: 'PII · Restricted',  kind: 'data',       x: 700, y: 600 },
   { id: 't-pay',   label: 'Risk Rating 42',      sub: 'Degraded',          kind: 'trust',      x: 700, y: 500 },
   { id: 'rk-pi',   label: 'Prompt Injection',    sub: '09:14 UTC',         kind: 'risk',       x: 900, y: 530 },
   { id: 'cs-114',  label: 'Case AI-2026-114',    sub: 'Investigating',     kind: 'case',       x: 1080, y: 560 },
-  { id: 'c-sus',   label: 'Cert Suspended',      sub: 'Pending review',    kind: 'cert',       x: 470, y: 650 },
+  { id: 'c-sus',   label: 'Evidence Gap',      sub: 'Pending review',    kind: 'cert',       x: 470, y: 650 },
 ];
 
 const baseEdges: GEdge[] = [
@@ -106,7 +106,7 @@ const baseEdges: GEdge[] = [
   { from: 'a-und',  to: 't-und',   tone: 'trust' },
   { from: 'a-und',  to: 'c-und',   tone: 'compliance' },
   { from: 'a-und',  to: 'e-und',   tone: 'compliance' },
-  { from: 'c-und',  to: 'r-osfi',  label: 'satisfies', tone: 'compliance' },
+  { from: 'c-und',  to: 'r-osfi',  label: 'mapped to', tone: 'compliance' },
 
   // Payroll degraded chain
   { from: 'h-hr',  to: 'd-hr' },
@@ -131,22 +131,22 @@ const trustContributors = [
   { label: 'Identity Health',       weight: 25, tone: 'bg-accent-teal' },
   { label: 'Behavior Consistency',  weight: 25, tone: 'bg-emerald-400' },
   { label: 'Prompt Safety',         weight: 20, tone: 'bg-blue-400' },
-  { label: 'Compliance Posture',    weight: 15, tone: 'bg-purple-400' },
+  { label: 'Framework Mapping',    weight: 15, tone: 'bg-purple-400' },
   { label: 'Evidence Integrity',    weight: 15, tone: 'bg-teal-300' },
 ];
 
 const simulations = [
-  { id: 'trust', q: 'Risk Rating drops below 70?', impact: '14 agents flagged · 3 cases auto-opened · Board notification triggered' },
-  { id: 'owner', q: 'Owner account disabled?', impact: '7 agents orphaned · Access review launched · 2 evidence reviews paused' },
-  { id: 'cert',  q: 'Agent evidence readiness expires?', impact: 'Deployment gate (design target) · Evidence sealed · Evidence review workflow' },
-  { id: 'pi',    q: 'Prompt injection occurs?', impact: 'Circuit breaker · Agent quarantined · PIPEDA notification path armed' },
+  { id: 'trust', q: 'Risk Rating drops below 70?', impact: 'Sample impact: agents flagged · cases recommended · human review required' },
+  { id: 'owner', q: 'Owner account disabled?', impact: 'Sample impact: owner gaps flagged · access review recommended' },
+  { id: 'cert',  q: 'Agent evidence readiness expires?', impact: 'Design target only · evidence review recommended · human approval required' },
+  { id: 'pi',    q: 'Prompt injection occurs?', impact: 'Simulated scenario · restriction recommended · privacy review required' },
 ];
 
 const insights = [
   '27 high-risk governance relationships identified across 6 business units.',
   '4 agent evidence reviews expired within the last 30 days — 2 awaiting evidence review.',
-  '3 privileged ownership paths exceeded policy thresholds; auto-escalated to CRO.',
-  'Estimated regulatory exposure reduced by 14% following Q2 remediation cycle.',
+  '3 privileged ownership paths flagged for human review in this sample.',
+  '12 governance gaps remain open in this sample; framework mapping is illustrative.',
 ];
 
 const toastAction = (msg: string) => toast.success(msg, { description: 'Mock action · enterprise demo' });
@@ -182,11 +182,11 @@ export default function GovernanceGraph() {
             <Network className="w-5 h-5 text-accent-teal" />
             <h1 className="text-xl font-semibold text-foreground">AI Governance Graph</h1>
             <span className="text-[11px] font-semibold uppercase tracking-wider bg-purple-500/15 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-full">
-              Preview · Relationship Engine
+              Prototype · simulated sample data
             </span>
           </div>
           <p className="text-sm text-text-secondary max-w-3xl">
-            Visualize ownership, access, trust, risk, compliance, and governance relationships across autonomous enterprise agents.
+            Sample view of ownership, access, risk ratings, evidence and governance relationships. Illustrative framework mapping only — not a compliance assessment.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -272,8 +272,8 @@ export default function GovernanceGraph() {
               <span className="text-[11px] text-text-secondary">{filteredNodes.length} nodes · {filteredEdges.length} edges</span>
             </div>
             <div className="flex items-center gap-3 text-[11px] text-text-secondary">
-              <Legend tone="trust" label="trust" />
-              <Legend tone="compliance" label="compliance" />
+              <Legend tone="trust" label="risk rating" />
+              <Legend tone="compliance" label="evidence" />
               <Legend tone="risk" label="risk" />
             </div>
           </div>
@@ -382,19 +382,19 @@ export default function GovernanceGraph() {
                     <Stat k="Data Sources" v="7" />
                     <Stat k="Evidence Packages" v="12" />
                     <Stat k="Open Cases" v="0" tone="text-emerald-300" />
-                    <Stat k="Compliance" v="Mapped (illustrative)" tone="text-emerald-300" />
-                    <Stat k="Last Review" v="12 days ago" />
+                    <Stat k="Framework Mapping" v="Illustrative only" tone="text-emerald-300" />
+                    <Stat k="Last Review" v="Sample snapshot" />
                   </div>
                 ) : selectedNode.kind === 'agent' && selectedNode.id === 'a-pay' ? (
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <Stat k="Owner" v="HR Systems Lead" />
                     <Stat k="Department" v="HR" />
                     <Stat k="Risk Rating" v="42" tone="text-accent-red" />
-                    <Stat k="Evidence Readiness" v="Suspended" tone="text-accent-red" />
-                    <Stat k="Status" v="Quarantined" tone="text-accent-amber" />
+                    <Stat k="Evidence Readiness" v="Gap identified (sample)" tone="text-accent-red" />
+                    <Stat k="Status" v="Flagged for review" tone="text-accent-amber" />
                     <Stat k="Open Cases" v="1 (Critical)" tone="text-accent-red" />
                     <Stat k="Regulation" v="PIPEDA" />
-                    <Stat k="Last Review" v="2 hr ago" />
+                    <Stat k="Last Review" v="Sample snapshot" />
                   </div>
                 ) : (
                   <div className="text-xs text-text-secondary">
@@ -404,15 +404,15 @@ export default function GovernanceGraph() {
 
                 <div className="pt-2 border-t border-border space-y-1.5">
                   <ActionBtn icon={Briefcase} label="Create Governance Case" onClick={() => toastAction('Case draft created')} />
-                  <ActionBtn icon={Archive}   label="Generate Evidence Package" onClick={() => toastAction('Evidence package generated · SHA-256 sealed')} />
-                  <ActionBtn icon={KeyRound}  label="Launch Access Review" onClick={() => toastAction('Access review launched to Entra')} />
+                  <ActionBtn icon={Archive}   label="Generate Evidence Package" onClick={() => toastAction('Evidence package draft (mock)')} />
+                  <ActionBtn icon={KeyRound}  label="Launch Access Review" onClick={() => toastAction('Access review draft created (mock)')} />
                   <ActionBtn icon={BadgeCheck} label="Open Evidence Readiness Workflow" onClick={() => toastAction('Evidence Readiness workflow opened')} />
                 </div>
               </div>
             </div>
           ) : (
             <div className="bg-card border border-border rounded-lg p-4 text-xs text-text-secondary">
-              Select a node on the graph to inspect ownership, trust, and compliance context.
+              Select a node on the graph to inspect ownership, risk rating, and evidence context.
             </div>
           )}
 
@@ -457,10 +457,10 @@ export default function GovernanceGraph() {
               <PathChip tone="risk" icon={Scale} label="PIPEDA Exposure" />
             </div>
             <div className="grid grid-cols-2 gap-2 text-xs">
-              <RiskCell k="Risk Source"      v="Stolen credentials · MFA disabled" tone="text-accent-red" />
+              <RiskCell k="Risk Source"      v="Simulated: stolen credentials · MFA disabled" tone="text-accent-red" />
               <RiskCell k="Affected Assets"  v="1 agent · 3 systems · 1 PII store" />
               <RiskCell k="Potential Impact" v="PII disclosure · Gap identified (sample)" tone="text-accent-amber" />
-              <RiskCell k="Recommended"      v="Quarantine agent · Force MFA · Open case" tone="text-accent-teal" />
+              <RiskCell k="Recommended"      v="Restrict agent (pending approval) · Require MFA · Open case" tone="text-accent-teal" />
             </div>
           </div>
         </div>
@@ -521,11 +521,11 @@ export default function GovernanceGraph() {
           </div>
           <div className="p-4 space-y-2 text-xs">
             {[
-              { agent: 'ClaimsCopilot',   reg: 'PIPEDA',    ev: 'EV-9244 · sealed',  case: 'AI-2026-115', tone: 'text-accent-amber' },
-              { agent: 'UnderwriterGPT',  reg: 'OSFI E-23', ev: 'EV-9112 · sealed',  case: '—',           tone: 'text-emerald-300' },
-              { agent: 'PayrollAgent',    reg: 'PIPEDA',    ev: 'EV-9247 · sealed',  case: 'AI-2026-114', tone: 'text-accent-red' },
-              { agent: 'TreasuryBot',     reg: 'OSFI B-10',     ev: 'EV-9301 · sealed',  case: 'AI-2026-118', tone: 'text-accent-red' },
-              { agent: 'KYCAgent',        reg: 'OSFI B-13',      ev: 'EV-9388 · sealed',  case: '—',           tone: 'text-emerald-300' },
+              { agent: 'ClaimsCopilot',   reg: 'PIPEDA',    ev: 'EV-9244 · sample',  case: 'AI-2026-115', tone: 'text-accent-amber' },
+              { agent: 'UnderwriterGPT',  reg: 'OSFI E-23', ev: 'EV-9112 · sample',  case: '—',           tone: 'text-emerald-300' },
+              { agent: 'PayrollAgent',    reg: 'PIPEDA',    ev: 'EV-9247 · sample',  case: 'AI-2026-114', tone: 'text-accent-red' },
+              { agent: 'TreasuryBot',     reg: 'OSFI B-10',     ev: 'EV-9301 · sample',  case: 'AI-2026-118', tone: 'text-accent-red' },
+              { agent: 'KYCAgent',        reg: 'OSFI B-13',      ev: 'EV-9388 · sample',  case: '—',           tone: 'text-emerald-300' },
             ].map(r => (
               <div key={r.agent} className="grid grid-cols-[1.2fr_0.8fr_1.2fr_0.8fr] gap-2 items-center py-1.5 border-b border-border/50 last:border-0">
                 <span className="text-foreground flex items-center gap-1.5"><Bot className="w-3 h-3 text-emerald-300" />{r.agent}</span>
