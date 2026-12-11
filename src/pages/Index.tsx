@@ -3,7 +3,6 @@ import {
   Gauge, Users, Award, Briefcase, Cloud, ShieldAlert, FlaskConical, Box, Shield,
   Activity, FileText, Stethoscope, Radio, TrendingUp, Loader2, BadgeCheck, Archive, Workflow, MoreHorizontal, Scale,
   KeyRound, Plug, Network, Lock,
-  ChevronDown,
 } from 'lucide-react';
 import TopNav from '@/components/layout/TopNav';
 import Sidebar from '@/components/layout/Sidebar';
@@ -45,7 +44,7 @@ const primaryTabs: TabDef[] = [
   { id: 'board-report', label: 'Board Report', icon: FileText },
 ];
 
-// Operational / advanced capabilities — progressive disclosure
+// Advanced sections intentionally hidden from navigation until validated; components retained.
 const tabGroups: { label: string; tabs: TabDef[] }[] = [
   {
     label: 'Assurance',
@@ -89,7 +88,7 @@ export default function Index() {
 
   const renderTab = () => {
     switch (activeTab) {
-      case 'command-center': return <GovernanceCommandCenter />;
+      case 'command-center': return <GovernanceCommandCenter onNavigate={setActiveTab} />;
       case 'governance-graph': return <GovernanceGraph />;
       case 'agent-registry': return <AgentRegistry />;
       case 'agent-certification': return <AgentCertification />;
@@ -111,7 +110,7 @@ export default function Index() {
       case 'behavioral-drift': return <BehavioralDrift />;
       case 'board-report': return <BoardReport />;
       case 'diagnostics': return <DiagnosticsPanel />;
-      default: return <GovernanceCommandCenter />;
+      default: return <GovernanceCommandCenter onNavigate={setActiveTab} />;
     }
   };
 
@@ -152,46 +151,6 @@ export default function Index() {
               })}
             </div>
 
-            <div className="flex items-center gap-1 pb-1.5">
-              {tabGroups.map(group => {
-                const groupActive = group.tabs.some(t => t.id === activeTab);
-                return (
-                  <div key={group.label} className="relative group">
-                    <button
-                      className={`flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
-                        groupActive
-                          ? 'bg-surface-raised text-foreground'
-                          : 'text-text-secondary hover:text-foreground hover:bg-surface-raised/60'
-                      }`}
-                    >
-                      {group.label}
-                      <ChevronDown className="w-3 h-3 opacity-70" />
-                    </button>
-                    <div className="absolute right-0 top-full pt-1 w-60 z-40 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-opacity">
-                      <div className="bg-popover border border-border rounded-lg shadow-lg p-1">
-                        {group.tabs.map(t => {
-                          const Icon = t.icon;
-                          const isActive = activeTab === t.id;
-                          return (
-                            <button
-                              key={t.id}
-                              onClick={() => setActiveTab(t.id)}
-                              className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-md text-[13px] text-left ${
-                                isActive ? 'bg-card text-foreground' : 'text-text-secondary hover:bg-card hover:text-foreground'
-                              }`}
-                            >
-                              <Icon className="w-4 h-4" />
-                              <span className="flex-1">{t.label}</span>
-                              {t.badge && <span className="text-[11px] text-text-muted">{t.badge}</span>}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
           </div>
         </nav>
         <h2 className="sr-only">{activeLabel}</h2>
