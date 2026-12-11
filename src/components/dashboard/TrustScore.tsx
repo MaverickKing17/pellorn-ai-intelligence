@@ -3,7 +3,7 @@ import { ShieldCheck, Fingerprint, Scale, MessageSquareWarning, Database, Award 
 const FORMULA = [
   { label: 'Behavior Consistency', weight: 30, score: 94, icon: ShieldCheck, desc: 'Deviation from baseline call rate, tool mix, and time-of-day patterns.' },
   { label: 'Identity Integrity', weight: 25, score: 99, icon: Fingerprint, desc: 'Certificate validity, rotation cadence, and signed-tool attestation.' },
-  { label: 'Compliance Alignment', weight: 20, score: 91, icon: Scale, desc: 'Policy hits across OSFI E-21, PIPEDA, AIDA (Bill C-27), SOC 2.' },
+  { label: 'Framework Mapping (illustrative)', weight: 20, score: 91, icon: Scale, desc: 'Illustrative mapping to OSFI E-23, B-13, B-10 and PIPEDA.' },
   { label: 'Prompt Safety', weight: 15, score: 88, icon: MessageSquareWarning, desc: 'Injection, jailbreak, and adversarial token detection rate.' },
   { label: 'Data Handling', weight: 10, score: 96, icon: Database, desc: 'PII redaction success, residency, encryption-in-transit posture.' },
 ];
@@ -26,9 +26,9 @@ export default function TrustScore() {
     <div className="space-y-4">
       <div>
         <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-          Agent Trust Score<sup className="text-accent-teal text-xs">™</sup>
+          Risk Rating (sample)
         </h2>
-        <p className="text-xs text-text-secondary">A unified 0–100 score combining behavior, identity, compliance, prompt safety and data handling.</p>
+        <p className="text-xs text-text-secondary">An illustrative 0–100 rating model (concept) combining behavior, identity, compliance, prompt safety and data handling.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -56,13 +56,13 @@ export default function TrustScore() {
           </div>
           <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-teal/10 border border-accent-teal/30">
             <Award className="w-3.5 h-3.5 text-accent-teal" />
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-accent-teal">Trusted Fleet</span>
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-accent-teal">Sample fleet rating</span>
           </div>
         </div>
 
         {/* Formula */}
         <div className="bg-card border border-border rounded-xl p-5 lg:col-span-2">
-          <h3 className="text-sm font-bold text-foreground mb-4">Trust Score Formula</h3>
+          <h3 className="text-sm font-bold text-foreground mb-4">Risk Rating Model (concept)</h3>
           <div className="space-y-3">
             {FORMULA.map(f => {
               const Icon = f.icon;
@@ -96,7 +96,7 @@ export default function TrustScore() {
           ))}
         </div>
         <p className="text-[11px] text-text-secondary mt-4 leading-relaxed">
-          Trust Scores recompute every 30 seconds from live telemetry. Agents that fall below 60 are automatically downgraded to <span className="text-accent-red font-semibold">Restricted</span> certification and their tool privileges are revoked pending review.
+          Ratings are illustrative. Scoring methodology will be validated with design partners. Agents in the lower tier are flagged for review — recommended action pending human approval; no access is changed automatically.
         </p>
       </div>
     </div>

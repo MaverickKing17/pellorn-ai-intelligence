@@ -106,7 +106,7 @@ export default function GuardrailExecution() {
     <div className="bg-card border border-border rounded-xl p-5">
       <div className="flex items-center justify-between mb-2">
         <h3 className="text-sm font-bold text-foreground">
-          Live Guardrail Execution
+          Simulated Guardrail Execution
         </h3>
 
         <span className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">
@@ -152,7 +152,7 @@ export default function GuardrailExecution() {
                   disabled={busyTool !== null}
                   className="text-[11px] font-semibold px-2 py-1 rounded border border-border hover:bg-muted disabled:opacity-50"
                 >
-                  {checking ? 'Checking…' : 'Run live check'}
+                  {checking ? 'Checking…' : 'Run simulated check'}
                 </button>
               </div>
 

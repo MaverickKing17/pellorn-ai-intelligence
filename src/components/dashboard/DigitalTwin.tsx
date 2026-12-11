@@ -11,7 +11,7 @@ const projections: Record<Horizon, {
 }> = {
   30:  { agents: 312, compliance: 93, cost: 1.2, risk: 0.8, narrative: '30-day outlook: linear agent growth, no compliance regressions, minimal additional risk.' },
   90:  { agents: 408, compliance: 91, cost: 3.6, risk: 1.7, narrative: '90 days: Lending and Insurance scale fastest. One additional FTE recommended in agent ops.' },
-  180: { agents: 562, compliance: 89, cost: 7.4, risk: 3.1, narrative: '6 months: AIDA enforcement begins. Forecast 2 additional high-impact-system filings; capital buffer holds.' },
+  180: { agents: 562, compliance: 89, cost: 7.4, risk: 3.1, narrative: '6 months: OSFI B-13 review cycle (sample). Forecast 2 additional high-impact-system filings; capital buffer holds.' },
   365: { agents: 884, compliance: 87, cost: 16.1, risk: 6.4, narrative: '12 months: Autonomous workforce exceeds human headcount in three BUs. Governance org should add 4 FTEs and a dedicated AI legal counsel.' },
 };
 

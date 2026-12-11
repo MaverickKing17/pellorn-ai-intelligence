@@ -27,16 +27,16 @@ interface Policy {
 }
 
 const POLICIES: Policy[] = [
-  { id: 'P-001', name: 'High-Risk User → Session Revocation', type: 'identity', precedence: 1, trigger: 'Entra ID risk = HIGH', action: 'Revoke tokens + Force MFA', status: 'active', baselineHits: 14, compliance: ['OSFI E-21', 'PIPEDA'] },
-  { id: 'P-002', name: 'PII Extraction Block', type: 'data', precedence: 1, trigger: 'PII entities ≥ 1 (email/phone/SIN/SSN)', action: 'Redact PII before forwarding', status: 'active', baselineHits: 47, compliance: ['PIPEDA', 'AIDA'] },
-  { id: 'P-003', name: 'Prompt Injection Defense', type: 'ai', precedence: 1, trigger: 'Adversarial phrase match (DAN, override...)', action: 'Block + 403 + Log', status: 'active', baselineHits: 23, compliance: ['AIDA'] },
-  { id: 'P-004', name: 'Toxicity Filter', type: 'ai', precedence: 2, trigger: 'Aggressive / biased language match', action: 'Flag as High Risk for review', status: 'active', baselineHits: 6, compliance: ['OSFI E-21'] },
-  { id: 'P-005', name: 'Impossible Travel Lockout', type: 'identity', precedence: 1, trigger: 'Geo-velocity > 800 km/h', action: 'Disable user + Sentinel incident', status: 'active', baselineHits: 3, compliance: ['OSFI E-21'] },
-  { id: 'P-006', name: 'Underwriting Bias Guardrail', type: 'compliance', precedence: 2, trigger: 'Demographic parity < 0.8', action: 'Block decision + Notify Risk Officer', status: 'active', baselineHits: 2, compliance: ['OSFI E-21', 'AIDA'] },
+  { id: 'P-001', name: 'High-Risk User → Session Revocation', type: 'identity', precedence: 1, trigger: 'Entra ID risk = HIGH', action: 'Recommend token revoke + MFA — pending human approval', status: 'active', baselineHits: 14, compliance: ['OSFI E-23', 'PIPEDA'] },
+  { id: 'P-002', name: 'PII Extraction Block', type: 'data', precedence: 1, trigger: 'PII entities ≥ 1 (email/phone/SIN/SSN)', action: 'Redact PII before forwarding', status: 'active', baselineHits: 47, compliance: ['PIPEDA', 'OSFI B-13'] },
+  { id: 'P-003', name: 'Prompt Injection Defense', type: 'ai', precedence: 1, trigger: 'Adversarial phrase match (DAN, override...)', action: 'Block + 403 + Log', status: 'active', baselineHits: 23, compliance: ['OSFI B-13'] },
+  { id: 'P-004', name: 'Toxicity Filter', type: 'ai', precedence: 2, trigger: 'Aggressive / biased language match', action: 'Flag as High Risk for review', status: 'active', baselineHits: 6, compliance: ['OSFI E-23'] },
+  { id: 'P-005', name: 'Impossible Travel Lockout', type: 'identity', precedence: 1, trigger: 'Geo-velocity > 800 km/h', action: 'Disable user + Sentinel incident', status: 'active', baselineHits: 3, compliance: ['OSFI E-23'] },
+  { id: 'P-006', name: 'Underwriting Bias Guardrail', type: 'compliance', precedence: 2, trigger: 'Demographic parity < 0.8', action: 'Block decision + Notify Risk Officer', status: 'active', baselineHits: 2, compliance: ['OSFI E-23', 'OSFI B-13'] },
 ];
 
 const TOP_RISKS = [
-  { id: 'R1', title: 'High-risk user attempting PII extraction', severity: 'critical' as Severity, signal: '3 attempts in last 5min · REDACTED', recommendation: 'Revoke session + escalate to Risk Officer', policy: 'P-001 + P-002' },
+  { id: 'R1', title: 'High-risk user attempting PII extraction', severity: 'critical' as Severity, signal: '3 attempts in last 5min · REDACTED', recommendation: 'Recommend session revoke + escalate to Risk Officer', policy: 'P-001 + P-002' },
   { id: 'R2', title: 'AI agent showing abnormal behavioral drift', severity: 'high' as Severity, signal: 'Underwriting agent · drift 3.4σ above baseline', recommendation: 'Enable circuit breaker (P-004 → active)', policy: 'P-004' },
   { id: 'R3', title: 'API abuse — fraud-detect endpoint', severity: 'medium' as Severity, signal: '12,400 req/min from svc-fraud-01', recommendation: 'Throttle service principal · open Sentinel incident', policy: 'P-003' },
 ];
@@ -122,7 +122,7 @@ export default function PolicyEnforcement() {
               </span>
             </div>
             <p className="text-xs text-text-secondary max-w-2xl">
-              Real-time interception of every inbound prompt. PII redaction, prompt-injection blocking, and toxicity flagging
+              Simulated interception of every inbound prompt. PII redaction, prompt-injection blocking, and toxicity flagging
               with fail-closed protection and immutable audit logging.
             </p>
           </div>

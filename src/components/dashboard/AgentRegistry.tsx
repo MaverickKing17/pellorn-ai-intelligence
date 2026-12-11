@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ShieldCheck, Fingerprint, Key, Wrench, Database, Activity,
   ChevronDown, ChevronRight, Search, Award, Filter, Download,
 } from 'lucide-react';
 
 type Status = 'Trusted' | 'Monitor' | 'Elevated' | 'Restricted';
-type Cert = 'Certified' | 'Conditional' | 'Restricted' | 'Suspended';
+type Cert = 'Evidence ready' | 'Review recommended' | 'Restricted' | 'Gap identified (sample)';
 
 interface Agent {
   id: string;
@@ -21,7 +21,7 @@ interface Agent {
 
 const agents: Agent[] = [
   {
-    id: 'agt-001', name: 'UnderwriterGPT', dept: 'Lending', trust: 97, status: 'Trusted', cert: 'Certified', lastAudit: '4 min ago',
+    id: 'agt-001', name: 'UnderwriterGPT', dept: 'Lending', trust: 97, status: 'Trusted', cert: 'Evidence ready', lastAudit: 'Sample snapshot',
     identity: {
       certificate: 'CN=underwriter.bastion.ca · SHA-256:9F:3A:…:E1',
       issuer: 'Pellorn Internal CA · Entra ID',
@@ -32,7 +32,7 @@ const agents: Agent[] = [
     behavior: { normal: '320 calls/hr · 4 tools', current: '298 calls/hr · 4 tools', trend: 'stable', deviation: 0.04, prompts: 1842, toolCalls: 6231 },
   },
   {
-    id: 'agt-002', name: 'ClaimsCopilot', dept: 'Insurance', trust: 84, status: 'Monitor', cert: 'Certified', lastAudit: '2 min ago',
+    id: 'agt-002', name: 'ClaimsCopilot', dept: 'Insurance / Claims', trust: 84, status: 'Monitor', cert: 'Evidence ready', lastAudit: 'Sample snapshot',
     identity: {
       certificate: 'CN=claims.bastion.ca · SHA-256:21:8B:…:7C',
       issuer: 'Pellorn Internal CA · Entra ID',
@@ -43,7 +43,7 @@ const agents: Agent[] = [
     behavior: { normal: '140 calls/hr · 3 tools', current: '212 calls/hr · 4 tools', trend: 'rising', deviation: 0.31, prompts: 941, toolCalls: 3120 },
   },
   {
-    id: 'agt-003', name: 'SupportAI', dept: 'Retail Banking', trust: 63, status: 'Elevated', cert: 'Conditional', lastAudit: '1 min ago',
+    id: 'agt-003', name: 'SupportAI', dept: 'Retail Banking', trust: 63, status: 'Elevated', cert: 'Review recommended', lastAudit: 'Sample snapshot',
     identity: {
       certificate: 'CN=support.bastion.ca · SHA-256:55:11:…:9A',
       issuer: 'Pellorn Internal CA · Entra ID',
@@ -54,7 +54,7 @@ const agents: Agent[] = [
     behavior: { normal: '820 calls/hr · 3 tools', current: '1190 calls/hr · 5 tools', trend: 'elevated', deviation: 0.62, prompts: 5482, toolCalls: 14021 },
   },
   {
-    id: 'agt-004', name: 'PayrollAgent', dept: 'HR / Ops', trust: 42, status: 'Restricted', cert: 'Suspended', lastAudit: '5 sec ago',
+    id: 'agt-004', name: 'PayrollAgent', dept: 'Operations / HR', trust: 42, status: 'Restricted', cert: 'Gap identified (sample)', lastAudit: 'Sample snapshot',
     identity: {
       certificate: 'CN=payroll.bastion.ca · SHA-256:F0:22:…:31',
       issuer: 'Pellorn Internal CA · Entra ID',
@@ -65,7 +65,7 @@ const agents: Agent[] = [
     behavior: { normal: '40 calls/hr · 2 tools', current: '0 calls/hr · 0 tools', trend: 'quarantined', deviation: 0.94, prompts: 18, toolCalls: 0 },
   },
   {
-    id: 'agt-005', name: 'PortfolioAdvisor', dept: 'Wealth Mgmt', trust: 91, status: 'Trusted', cert: 'Certified', lastAudit: '8 min ago',
+    id: 'agt-005', name: 'PortfolioAdvisor', dept: 'Wealth Management', trust: 91, status: 'Trusted', cert: 'Evidence ready', lastAudit: 'Sample snapshot',
     identity: {
       certificate: 'CN=advisor.bastion.ca · SHA-256:7D:9C:…:44',
       issuer: 'Pellorn Internal CA · Entra ID',
@@ -84,10 +84,10 @@ const statusTone: Record<Status, string> = {
   Restricted: 'bg-accent-red/15 text-accent-red border-accent-red/40',
 };
 const certTone: Record<Cert, string> = {
-  Certified: 'bg-accent-teal/10 text-accent-teal border-accent-teal/30',
-  Conditional: 'bg-accent-amber/10 text-accent-amber border-accent-amber/30',
+  'Evidence ready': 'bg-accent-teal/10 text-accent-teal border-accent-teal/30',
+  'Review recommended': 'bg-accent-amber/10 text-accent-amber border-accent-amber/30',
   Restricted: 'bg-accent-red/10 text-accent-red border-accent-red/30',
-  Suspended: 'bg-accent-red/20 text-accent-red border-accent-red/50',
+  'Gap identified (sample)': 'bg-accent-red/20 text-accent-red border-accent-red/50',
 };
 
 function trustColor(n: number) {
@@ -103,17 +103,23 @@ function trustBar(n: number) {
 
 export default function AgentRegistry() {
   const [open, setOpen] = useState<string | null>('agt-004');
+  const [query, setQuery] = useState('');
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return agents;
+    return agents.filter(a => [a.name, a.dept, a.status, a.cert].some(v => v.toLowerCase().includes(q)));
+  }, [query]);
   return (
     <div className="space-y-4">
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
         <div>
           <h2 className="text-lg font-bold text-foreground">Agent Registry</h2>
-          <p className="text-xs text-text-secondary">Every autonomous agent in the enterprise — identity, behavior, trust and certification.</p>
+          <p className="text-xs text-text-secondary">Sample registry — showing 5 example agents from 284 simulated agents.</p>
         </div>
         <div className="flex items-center gap-2">
           <div className="bg-card border border-border rounded-lg flex items-center px-3 gap-2 h-9 w-72">
             <Search className="w-3.5 h-3.5 text-text-muted-custom" />
-            <input className="bg-transparent text-xs outline-none w-full text-foreground placeholder:text-text-muted-custom" placeholder="Search agents, roles, certificates…" />
+            <input className="bg-transparent text-xs outline-none w-full text-foreground placeholder:text-text-muted-custom" placeholder="Search by name, unit or status…" value={query} onChange={e => setQuery(e.target.value)} aria-label="Search sample agents" />
           </div>
           <button className="h-9 px-3 rounded-lg border border-border text-xs text-text-secondary hover:text-foreground inline-flex items-center gap-1.5">
             <Filter className="w-3.5 h-3.5" /> Filter
@@ -126,11 +132,14 @@ export default function AgentRegistry() {
 
       <div className="bg-card border border-border rounded-xl overflow-hidden">
         <div className="grid grid-cols-[32px_1.4fr_1fr_1.2fr_120px_120px_110px] gap-3 px-4 py-3 border-b border-border bg-surface-raised">
-          {['', 'Agent', 'Department', 'Trust Score', 'Status', 'Certification', 'Last Audit'].map(h => (
+          {['', 'Agent', 'Department', 'Risk Rating', 'Status', 'Evidence Readiness', 'Last Review'].map(h => (
             <span key={h} className="text-[11px] uppercase tracking-widest text-text-secondary font-semibold">{h}</span>
           ))}
         </div>
-        {agents.map(a => {
+        {filtered.length === 0 && (
+          <p className="px-4 py-6 text-xs text-text-secondary text-center">No sample agents match</p>
+        )}
+        {filtered.map(a => {
           const isOpen = open === a.id;
           return (
             <div key={a.id} className="border-b border-border/60 last:border-b-0">

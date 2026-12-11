@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 
 type Status = 'Sealed' | 'Pending Review' | 'Approved' | 'Needs Evidence' | 'Exported' | 'Expired';
-type Framework = 'OSFI E-21' | 'PIPEDA' | 'AIDA' | 'SOC 2';
+type Framework = 'OSFI E-23' | 'PIPEDA' | 'OSFI B-13' | 'OSFI B-10';
 
 interface Evidence {
   id: string;
@@ -22,14 +22,14 @@ interface Evidence {
 }
 
 const items: Evidence[] = [
-  { id: 'EV-10284', type: 'Certification Approval', agent: 'UnderwriterGPT', framework: 'OSFI E-21', owner: 'VP Credit Risk', status: 'Sealed', created: '2026-06-07 09:12', retention: '7 yrs', hash: 'a3f1…9c2e', policy: 'POL-AI-021' },
-  { id: 'EV-10283', type: 'Trust Score Change', agent: 'PayrollAgent', framework: 'PIPEDA', owner: 'Privacy Officer', status: 'Sealed', created: '2026-06-07 08:44', retention: '7 yrs', hash: '88be…21fa', incident: 'INC-4521' },
+  { id: 'EV-10284', type: 'Evidence Readiness Approval', agent: 'UnderwriterGPT', framework: 'OSFI E-23', owner: 'VP Credit Risk', status: 'Sealed', created: '2026-06-07 09:12', retention: '7 yrs', hash: 'a3f1…9c2e', policy: 'POL-AI-021' },
+  { id: 'EV-10283', type: 'Risk Rating Change', agent: 'PayrollAgent', framework: 'PIPEDA', owner: 'Privacy Officer', status: 'Sealed', created: '2026-06-07 08:44', retention: '7 yrs', hash: '88be…21fa', incident: 'INC-4521' },
   { id: 'EV-10282', type: 'PII Redaction Event', agent: 'SupportAI', framework: 'PIPEDA', owner: 'Privacy Officer', status: 'Approved', created: '2026-06-07 08:31', retention: '5 yrs', hash: '7c14…02d9' },
-  { id: 'EV-10281', type: 'Prompt Injection Block', agent: 'ClaimsCopilot', framework: 'SOC 2', owner: 'Security Analyst', status: 'Sealed', created: '2026-06-07 07:58', retention: '3 yrs', hash: 'd9a2…11b7', incident: 'INC-4519' },
-  { id: 'EV-10280', type: 'Circuit Breaker Event', agent: 'AppraisalAI', framework: 'AIDA', owner: 'AI Governance Office', status: 'Pending Review', created: '2026-06-06 22:14', retention: '7 yrs', hash: '5418…aa03' },
-  { id: 'EV-10279', type: 'Board Report Export', agent: '—', framework: 'OSFI E-21', owner: 'Chief Risk Officer', status: 'Exported', created: '2026-06-06 17:02', retention: '10 yrs', hash: 'ff21…6789' },
-  { id: 'EV-10278', type: 'Risk Officer Sign-Off', agent: 'TreasuryBot', framework: 'OSFI E-21', owner: 'CRO', status: 'Approved', created: '2026-06-06 14:45', retention: '7 yrs', hash: '2289…ddee' },
-  { id: 'EV-10277', type: 'Compliance Mapping', agent: 'KYCReviewer', framework: 'AIDA', owner: 'Compliance Lead', status: 'Needs Evidence', created: '2026-06-06 11:18', retention: '7 yrs', hash: '0044…aabb' },
+  { id: 'EV-10281', type: 'Prompt Injection Block', agent: 'ClaimsCopilot', framework: 'OSFI B-10', owner: 'Security Analyst', status: 'Sealed', created: '2026-06-07 07:58', retention: '3 yrs', hash: 'd9a2…11b7', incident: 'INC-4519' },
+  { id: 'EV-10280', type: 'Circuit Breaker Event', agent: 'AppraisalAI', framework: 'OSFI B-13', owner: 'AI Governance Office', status: 'Pending Review', created: '2026-06-06 22:14', retention: '7 yrs', hash: '5418…aa03' },
+  { id: 'EV-10279', type: 'Board Report Export', agent: '—', framework: 'OSFI E-23', owner: 'Chief Risk Officer', status: 'Exported', created: '2026-06-06 17:02', retention: '10 yrs', hash: 'ff21…6789' },
+  { id: 'EV-10278', type: 'Risk Officer Sign-Off', agent: 'TreasuryBot', framework: 'OSFI E-23', owner: 'CRO', status: 'Approved', created: '2026-06-06 14:45', retention: '7 yrs', hash: '2289…ddee' },
+  { id: 'EV-10277', type: 'Compliance Mapping', agent: 'KYCReviewer', framework: 'OSFI B-13', owner: 'Compliance Lead', status: 'Needs Evidence', created: '2026-06-06 11:18', retention: '7 yrs', hash: '0044…aabb' },
   { id: 'EV-10276', type: 'Policy Decision', agent: 'TenantScreenAI', framework: 'PIPEDA', owner: 'Privacy Officer', status: 'Sealed', created: '2026-06-05 19:30', retention: '5 yrs', hash: 'cc77…3201' },
   { id: 'EV-10275', type: 'Incident Timeline', agent: 'PayrollAgent', framework: 'PIPEDA', owner: 'Privacy Officer', status: 'Expired', created: '2025-12-01 08:00', retention: '6 mo', hash: '9999…1111' },
 ];
@@ -52,10 +52,10 @@ const statusColor: Record<Status, string> = {
 };
 
 const packs = [
-  { name: 'OSFI E-21 Evidence Pack', items: 412, status: 'Ready' },
+  { name: 'OSFI E-23 Evidence Pack', items: 412, status: 'Ready' },
   { name: 'PIPEDA Data Handling Pack', items: 287, status: 'Ready' },
-  { name: 'AIDA High-Impact AI System Pack', items: 164, status: 'Assembling' },
-  { name: 'SOC 2 AI Controls Pack', items: 198, status: 'Ready' },
+  { name: 'OSFI B-13 Technology Risk Pack (sample)', items: 164, status: 'Assembling' },
+  { name: 'OSFI B-10 Third-Party Pack (sample)', items: 198, status: 'Ready' },
 ];
 
 export default function EvidenceVault() {
@@ -114,7 +114,7 @@ export default function EvidenceVault() {
                 />
               </div>
               <select value={framework} onChange={e => setFramework(e.target.value as any)} className="bg-background/50 border border-border rounded-md text-xs px-2 py-1.5 text-foreground">
-                <option>All</option><option>OSFI E-21</option><option>PIPEDA</option><option>AIDA</option><option>SOC 2</option>
+                <option>All</option><option>OSFI E-23</option><option>PIPEDA</option><option>OSFI B-13</option><option>OSFI B-10</option>
               </select>
               <select value={status} onChange={e => setStatus(e.target.value as any)} className="bg-background/50 border border-border rounded-md text-xs px-2 py-1.5 text-foreground">
                 <option>All</option><option>Sealed</option><option>Approved</option><option>Pending Review</option><option>Needs Evidence</option><option>Exported</option><option>Expired</option>
@@ -165,7 +165,7 @@ export default function EvidenceVault() {
           <div className="space-y-2">
             <label className="block text-[11px] uppercase tracking-wider text-text-secondary">Framework</label>
             <select className="w-full bg-background/50 border border-border rounded-md text-xs px-2 py-1.5 text-foreground">
-              <option>OSFI E-21</option><option>PIPEDA</option><option>AIDA (Bill C-27)</option><option>SOC 2</option>
+              <option>OSFI E-23</option><option>PIPEDA</option><option>OSFI B-13</option><option>OSFI B-10</option>
             </select>
             <label className="block text-[11px] uppercase tracking-wider text-text-secondary mt-2">Date Range</label>
             <select className="w-full bg-background/50 border border-border rounded-md text-xs px-2 py-1.5 text-foreground">

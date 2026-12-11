@@ -76,7 +76,7 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
                       checked={pipeda} onChange={setPipeda}
                     />
                     <PresetRow
-                      title="AIDA (Bill C-27)"
+                      title="OSFI B-13"
                       subtitle="Federal Artificial Intelligence & Data Act"
                       checked={aida} onChange={setAida}
                     />

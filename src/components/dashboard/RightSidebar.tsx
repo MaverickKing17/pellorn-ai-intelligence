@@ -27,7 +27,7 @@ export default function RightSidebar() {
             <span className="text-accent-red">Global Threat Intel</span>
           </h3>
           <span className="text-[11px] text-text-muted-custom">
-            {industry === 'real_estate' ? 'GTA Brokerage Net' : 'Amazon AWS'}
+            {industry === 'real_estate' ? 'GTA Brokerage Net' : 'Sample cloud region'}
           </span>
         </div>
         <div className="space-y-3">
@@ -45,7 +45,7 @@ export default function RightSidebar() {
       </div>
 
       <div className="bg-card border border-border rounded-xl p-5">
-        <h3 className="text-[11px] uppercase tracking-widest text-text-secondary font-semibold mb-3">Compliance Score Impact</h3>
+        <h3 className="text-[11px] uppercase tracking-widest text-text-secondary font-semibold mb-3">Evidence Readiness Trend (sample)</h3>
         <div className="flex items-baseline gap-2 mb-2">
           <span className="text-3xl font-bold text-accent-teal">94.2</span>
           <span className="text-xs text-accent-teal">+2.1% this week</span>

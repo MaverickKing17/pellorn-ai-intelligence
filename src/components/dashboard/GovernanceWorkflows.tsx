@@ -22,10 +22,10 @@ interface Rule {
 }
 
 const rules: Rule[] = [
-  { id: 'WF-101', name: 'High-Risk Trust Score Drop', trigger: 'Trust Score < 70', action: 'Restrict agent + notify Risk Officer + create evidence', owner: 'AI Governance Office', severity: 'High', status: 'Active', lastRun: '4 min ago', agents: ['SupportAI', 'AppraisalAI'], approval: 'Risk Officer (required)', evidence: 'Trust Score Change + Policy Decision', notify: ['CRO', 'Risk Officer', 'Agent Owner'], sla: '60 min' },
+  { id: 'WF-101', name: 'High-Risk Risk Rating Drop', trigger: 'Risk Rating < 70', action: 'Restrict agent + notify Risk Officer + create evidence', owner: 'AI Governance Office', severity: 'High', status: 'Active', lastRun: '4 min ago', agents: ['SupportAI', 'AppraisalAI'], approval: 'Risk Officer (required)', evidence: 'Risk Rating Change + Policy Decision', notify: ['CRO', 'Risk Officer', 'Agent Owner'], sla: '60 min' },
   { id: 'WF-102', name: 'PII Access Anomaly', trigger: 'Unauthorized PII access attempt', action: 'Block tool call + seal evidence + require compliance review', owner: 'Privacy Officer', severity: 'Critical', status: 'Active', lastRun: '1 min ago', agents: ['PayrollAgent', 'TenantScreenAI'], approval: 'Privacy Officer + CCO', evidence: 'PII Redaction + Incident Timeline', notify: ['Privacy Officer', 'CCO', 'SOC'], sla: '15 min' },
-  { id: 'WF-103', name: 'Expired Certification', trigger: 'Certification age > 90 days', action: 'Move agent to Conditional + request recertification', owner: 'Compliance Lead', severity: 'Medium', status: 'Active', lastRun: '38 min ago', agents: ['TreasuryBot'], approval: 'Compliance Lead', evidence: 'Certification Approval', notify: ['Agent Owner', 'Compliance Lead'], sla: '7 days' },
-  { id: 'WF-104', name: 'Prompt Injection Blocked', trigger: 'Injection attempt detected', action: 'Log incident + update trust score + notify SOC', owner: 'Security Analyst', severity: 'High', status: 'Active', lastRun: '12 sec ago', agents: ['ClaimsCopilot', 'SupportAI'], approval: 'None (auto)', evidence: 'Prompt Injection Block', notify: ['SOC', 'Agent Owner'], sla: '5 min' },
+  { id: 'WF-103', name: 'Expired Evidence Readiness', trigger: 'Evidence Readiness age > 90 days', action: 'Move agent to Conditional + request evidence review', owner: 'Compliance Lead', severity: 'Medium', status: 'Active', lastRun: '38 min ago', agents: ['TreasuryBot'], approval: 'Compliance Lead', evidence: 'Evidence Readiness Approval', notify: ['Agent Owner', 'Compliance Lead'], sla: '7 days' },
+  { id: 'WF-104', name: 'Prompt Injection Blocked', trigger: 'Injection attempt detected', action: 'Log incident + update risk rating + notify SOC', owner: 'Security Analyst', severity: 'High', status: 'Active', lastRun: '12 sec ago', agents: ['ClaimsCopilot', 'SupportAI'], approval: 'None (auto)', evidence: 'Prompt Injection Block', notify: ['SOC', 'Agent Owner'], sla: '5 min' },
   { id: 'WF-105', name: 'Quarterly Board Report', trigger: 'Schedule: every 90 days', action: 'Compile board pack + request CRO sign-off', owner: 'CRO Office', severity: 'Low', status: 'Active', lastRun: '11 days ago', agents: ['All'], approval: 'CRO', evidence: 'Board Report Export', notify: ['Board', 'CRO', 'CCO'], sla: '14 days' },
   { id: 'WF-106', name: 'Model Drift Threshold', trigger: 'Behavioral deviation > 0.5', action: 'Open incident + flag for retraining', owner: 'ML Engineering', severity: 'Medium', status: 'Paused', lastRun: '2 days ago', agents: ['AppraisalAI'], approval: 'ML Lead', evidence: 'Compliance Mapping', notify: ['ML Lead', 'Agent Owner'], sla: '24 hr' },
 ];
@@ -46,7 +46,7 @@ const sevColor: Record<Severity, string> = {
 };
 
 const flowBlocks = [
-  { kind: 'Trigger', label: 'Trust Score < 70', icon: Zap, color: 'border-accent-amber/40 text-accent-amber bg-accent-amber/10' },
+  { kind: 'Trigger', label: 'Risk Rating < 70', icon: Zap, color: 'border-accent-amber/40 text-accent-amber bg-accent-amber/10' },
   { kind: 'Condition', label: 'Agent risk tier ≥ High', icon: GitBranch, color: 'border-accent-blue/40 text-accent-blue bg-accent-blue/10' },
   { kind: 'Action', label: 'Restrict agent permissions', icon: ShieldAlert, color: 'border-accent-red/40 text-accent-red bg-accent-red/10' },
   { kind: 'Evidence', label: 'Create sealed evidence record', icon: Archive, color: 'border-accent-purple/40 text-accent-purple bg-accent-purple/10' },

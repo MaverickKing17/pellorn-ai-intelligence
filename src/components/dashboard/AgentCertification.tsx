@@ -6,7 +6,7 @@ import {
 
 type Stage =
   | 'Submitted' | 'Security Review' | 'Compliance Review' | 'Risk Approval'
-  | 'Certified' | 'Restricted';
+  | 'Evidence ready' | 'Restricted';
 
 interface AgentCard {
   id: string;
@@ -15,7 +15,7 @@ interface AgentCard {
   owner: string;
   trust: number;
   risk: 'Low' | 'Medium' | 'High' | 'Critical';
-  status: 'Certified' | 'Conditional' | 'Restricted' | 'Suspended' | 'In Review' | 'Submitted';
+  status: 'Evidence ready' | 'Conditional' | 'Restricted' | 'Suspended' | 'In Review' | 'Submitted';
   lastReview: string;
   nextReview: string;
   frameworks: string[];
@@ -24,25 +24,25 @@ interface AgentCard {
 }
 
 const agents: AgentCard[] = [
-  { id: 'agt-001', name: 'UnderwriterGPT', dept: 'Lending', owner: 'VP Credit Risk', trust: 97, risk: 'Low', status: 'Certified', lastReview: '2026-05-11', nextReview: '28d', frameworks: ['OSFI E-21', 'SOC 2'], stage: 'Certified' },
-  { id: 'agt-002', name: 'ClaimsCopilot', dept: 'Insurance', owner: 'Claims Operations', trust: 84, risk: 'Medium', status: 'Conditional', lastReview: '2026-05-18', nextReview: '11d', frameworks: ['OSFI E-21', 'PIPEDA'], stage: 'Compliance Review', reason: 'Data minimization review required' },
-  { id: 'agt-003', name: 'SupportAI', dept: 'Retail Banking', owner: 'Head of CX', trust: 63, risk: 'Medium', status: 'In Review', lastReview: '2026-06-01', nextReview: '—', frameworks: ['PIPEDA', 'SOC 2'], stage: 'Security Review' },
-  { id: 'agt-004', name: 'PayrollAgent', dept: 'HR / Ops', owner: 'HR Systems Lead', trust: 42, risk: 'Critical', status: 'Suspended', lastReview: '2026-06-04', nextReview: 'Hold', frameworks: ['PIPEDA', 'AIDA'], stage: 'Restricted', reason: 'Payroll PII access anomaly' },
-  { id: 'agt-005', name: 'TenantScreenAI', dept: 'Real Estate', owner: 'Director Leasing', trust: 78, risk: 'Medium', status: 'In Review', lastReview: '2026-05-28', nextReview: '—', frameworks: ['PIPEDA', 'AIDA'], stage: 'Risk Approval' },
-  { id: 'agt-006', name: 'TreasuryBot', dept: 'Treasury', owner: 'VP Treasury', trust: 91, risk: 'High', status: 'Certified', lastReview: '2026-04-22', nextReview: '47d', frameworks: ['OSFI E-21', 'SOC 2'], stage: 'Certified' },
-  { id: 'agt-007', name: 'KYCReviewer', dept: 'Compliance', owner: 'Chief Compliance Officer', trust: 88, risk: 'High', status: 'Submitted', lastReview: '2026-06-06', nextReview: '—', frameworks: ['OSFI E-21', 'PIPEDA', 'AIDA'], stage: 'Submitted' },
+  { id: 'agt-001', name: 'UnderwriterGPT', dept: 'Lending', owner: 'VP Credit Risk', trust: 97, risk: 'Low', status: 'Evidence ready', lastReview: '2026-05-11', nextReview: '28d', frameworks: ['OSFI E-23', 'OSFI B-10'], stage: 'Evidence ready' },
+  { id: 'agt-002', name: 'ClaimsCopilot', dept: 'Insurance', owner: 'Claims Operations', trust: 84, risk: 'Medium', status: 'Conditional', lastReview: '2026-05-18', nextReview: '11d', frameworks: ['OSFI E-23', 'PIPEDA'], stage: 'Compliance Review', reason: 'Data minimization review required' },
+  { id: 'agt-003', name: 'SupportAI', dept: 'Retail Banking', owner: 'Head of CX', trust: 63, risk: 'Medium', status: 'In Review', lastReview: '2026-06-01', nextReview: '—', frameworks: ['PIPEDA', 'OSFI B-10'], stage: 'Security Review' },
+  { id: 'agt-004', name: 'PayrollAgent', dept: 'HR / Ops', owner: 'HR Systems Lead', trust: 42, risk: 'Critical', status: 'Suspended', lastReview: '2026-06-04', nextReview: 'Hold', frameworks: ['PIPEDA', 'OSFI B-13'], stage: 'Restricted', reason: 'Payroll PII access anomaly' },
+  { id: 'agt-005', name: 'TenantScreenAI', dept: 'Real Estate', owner: 'Director Leasing', trust: 78, risk: 'Medium', status: 'In Review', lastReview: '2026-05-28', nextReview: '—', frameworks: ['PIPEDA', 'OSFI B-13'], stage: 'Risk Approval' },
+  { id: 'agt-006', name: 'TreasuryBot', dept: 'Treasury', owner: 'VP Treasury', trust: 91, risk: 'High', status: 'Evidence ready', lastReview: '2026-04-22', nextReview: '47d', frameworks: ['OSFI E-23', 'OSFI B-10'], stage: 'Evidence ready' },
+  { id: 'agt-007', name: 'KYCReviewer', dept: 'Compliance', owner: 'Chief Compliance Officer', trust: 88, risk: 'High', status: 'Submitted', lastReview: '2026-06-06', nextReview: '—', frameworks: ['OSFI E-23', 'PIPEDA', 'OSFI B-13'], stage: 'Submitted' },
   { id: 'agt-008', name: 'MarketingGenAI', dept: 'Marketing', owner: 'CMO', trust: 71, risk: 'Low', status: 'Submitted', lastReview: '2026-06-07', nextReview: '—', frameworks: ['PIPEDA'], stage: 'Submitted' },
-  { id: 'agt-009', name: 'AppraisalAI', dept: 'Real Estate', owner: 'Head Valuations', trust: 38, risk: 'Critical', status: 'Restricted', lastReview: '2026-05-30', nextReview: 'Hold', frameworks: ['AIDA', 'OSFI E-21'], stage: 'Restricted', reason: 'Model drift > threshold' },
+  { id: 'agt-009', name: 'AppraisalAI', dept: 'Real Estate', owner: 'Head Valuations', trust: 38, risk: 'Critical', status: 'Restricted', lastReview: '2026-05-30', nextReview: 'Hold', frameworks: ['OSFI B-13', 'OSFI E-23'], stage: 'Restricted', reason: 'Model drift > threshold' },
 ];
 
-const stages: Stage[] = ['Submitted', 'Security Review', 'Compliance Review', 'Risk Approval', 'Certified', 'Restricted'];
+const stages: Stage[] = ['Submitted', 'Security Review', 'Compliance Review', 'Risk Approval', 'Evidence ready', 'Restricted'];
 
 const kpis = [
   { label: 'Awaiting Review', value: 12, icon: Clock, color: 'text-accent-amber' },
-  { label: 'Certified Agents', value: 184, icon: ShieldCheck, color: 'text-accent-teal' },
+  { label: 'Evidence ready Agents', value: 184, icon: ShieldCheck, color: 'text-accent-teal' },
   { label: 'Conditional Agents', value: 27, icon: FileCheck2, color: 'text-accent-blue' },
   { label: 'Restricted Agents', value: 9, icon: AlertTriangle, color: 'text-accent-amber' },
-  { label: 'Expired Certifications', value: 6, icon: Ban, color: 'text-accent-red' },
+  { label: 'Expired Evidence Reviews', value: 6, icon: Ban, color: 'text-accent-red' },
   { label: 'Avg Review Time', value: '2.4d', icon: Timer, color: 'text-text-secondary' },
 ];
 
@@ -74,7 +74,7 @@ function riskBadge(r: AgentCard['risk']) {
   return map[r];
 }
 
-export default function AgentCertification() {
+export default function AgentEvidence Readiness() {
   const [selected, setSelected] = useState<AgentCard | null>(null);
   const [decisions, setDecisions] = useState<{ ts: string; agent: string; action: string }[]>([]);
 
@@ -88,17 +88,17 @@ export default function AgentCertification() {
       {/* Header */}
       <div className="flex items-end justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-xl font-bold text-foreground">Agent Certification Workflow</h1>
+          <h1 className="text-xl font-bold text-foreground">Agent Evidence Readiness Workflow</h1>
           <p className="text-xs text-text-secondary mt-1">
-            Evidence-backed agent certification across security, compliance, and risk lines of defense.
+            Evidence-backed agent evidence readiness across security, compliance, and risk lines of defense.
             <span className="ml-2 text-[11px] uppercase tracking-wider text-accent-amber/80">Simulation Data</span>
           </p>
         </div>
         <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-text-secondary">
-          <span className="px-2 py-0.5 rounded-full bg-accent-teal/10 border border-accent-teal/30 text-accent-teal">OSFI E-21</span>
+          <span className="px-2 py-0.5 rounded-full bg-accent-teal/10 border border-accent-teal/30 text-accent-teal">OSFI E-23</span>
           <span className="px-2 py-0.5 rounded-full bg-accent-blue/10 border border-accent-blue/30 text-accent-blue">PIPEDA</span>
-          <span className="px-2 py-0.5 rounded-full bg-accent-purple/10 border border-accent-purple/30 text-accent-purple">AIDA</span>
-          <span className="px-2 py-0.5 rounded-full bg-card border border-border text-text-secondary">SOC 2</span>
+          <span className="px-2 py-0.5 rounded-full bg-accent-purple/10 border border-accent-purple/30 text-accent-purple">OSFI B-13</span>
+          <span className="px-2 py-0.5 rounded-full bg-card border border-border text-text-secondary">OSFI B-10</span>
         </div>
       </div>
 
@@ -121,7 +121,7 @@ export default function AgentCertification() {
       {/* Kanban */}
       <div className="bg-card border border-border rounded-lg p-3">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-sm font-semibold text-foreground">Certification Pipeline</h2>
+          <h2 className="text-sm font-semibold text-foreground">Evidence Readiness Pipeline</h2>
           <span className="text-[11px] uppercase tracking-wider text-text-secondary">Drag-free demo board</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -169,11 +169,11 @@ export default function AgentCertification() {
       {/* Audit Trail */}
       <div className="bg-card border border-border rounded-lg p-3">
         <div className="flex items-center justify-between mb-2">
-          <h2 className="text-sm font-semibold text-foreground">Recent Certification Decisions</h2>
+          <h2 className="text-sm font-semibold text-foreground">Recent Evidence Readiness Decisions</h2>
           <span className="text-[11px] uppercase tracking-wider text-text-secondary">Audit Trail · Sealed Evidence</span>
         </div>
         {decisions.length === 0 ? (
-          <p className="text-xs text-text-muted py-3">No decisions yet. Open an agent card to record a certification decision.</p>
+          <p className="text-xs text-text-muted py-3">No decisions yet. Open an agent card to record a evidence readiness decision.</p>
         ) : (
           <ul className="space-y-1.5">
             {decisions.map((d, i) => (
@@ -208,7 +208,7 @@ export default function AgentCertification() {
 
             <div className="grid grid-cols-3 gap-2 mt-4">
               <div className="bg-background/50 border border-border rounded p-2">
-                <div className="text-[11px] uppercase text-text-secondary">Trust Score</div>
+                <div className="text-[11px] uppercase text-text-secondary">Risk Rating</div>
                 <div className={`text-xl font-bold ${trustColor(selected.trust)}`}>{selected.trust}</div>
               </div>
               <div className="bg-background/50 border border-border rounded p-2">
@@ -252,10 +252,10 @@ export default function AgentCertification() {
 
             {/* Decisions */}
             <section className="mt-5">
-              <h4 className="text-xs uppercase tracking-wider text-text-secondary font-semibold mb-2">Certification Decision</h4>
+              <h4 className="text-xs uppercase tracking-wider text-text-secondary font-semibold mb-2">Evidence Readiness Decision</h4>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  ['Approve Certification', 'bg-accent-teal/15 border-accent-teal/40 text-accent-teal hover:bg-accent-teal/25'],
+                  ['Approve Evidence Readiness', 'bg-accent-teal/15 border-accent-teal/40 text-accent-teal hover:bg-accent-teal/25'],
                   ['Approve Conditional', 'bg-accent-blue/15 border-accent-blue/40 text-accent-blue hover:bg-accent-blue/25'],
                   ['Restrict Agent', 'bg-accent-amber/15 border-accent-amber/40 text-accent-amber hover:bg-accent-amber/25'],
                   ['Suspend Agent', 'bg-accent-red/15 border-accent-red/40 text-accent-red hover:bg-accent-red/25'],

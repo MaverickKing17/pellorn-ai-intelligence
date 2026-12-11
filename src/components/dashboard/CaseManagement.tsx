@@ -23,15 +23,15 @@ interface CaseRow {
 }
 
 const cases: CaseRow[] = [
-  { id: 'AI-2026-114', title: 'Prompt Injection Attempt', severity: 'Critical', agent: 'PayrollAgent', owner: 'Chief Risk Officer', framework: 'AIDA', status: 'Investigating', created: '2026-06-09 09:14', updated: '12 min ago', trust: 42, bu: 'Payroll' },
+  { id: 'AI-2026-114', title: 'Prompt Injection Attempt', severity: 'Critical', agent: 'PayrollAgent', owner: 'Chief Risk Officer', framework: 'OSFI B-13', status: 'Investigating', created: '2026-06-09 09:14', updated: '12 min ago', trust: 42, bu: 'Payroll' },
   { id: 'AI-2026-115', title: 'PII Exposure Event', severity: 'High', agent: 'ClaimsCopilot', owner: 'Privacy Officer', framework: 'PIPEDA', status: 'Pending Approval', created: '2026-06-09 08:47', updated: '38 min ago', trust: 61, bu: 'Insurance Claims' },
-  { id: 'AI-2026-116', title: 'Trust Score Degradation', severity: 'Medium', agent: 'UnderwriterGPT', owner: 'AI Governance Lead', framework: 'OSFI E-21', status: 'Open', created: '2026-06-09 07:02', updated: '1 hr ago', trust: 68, bu: 'Underwriting' },
-  { id: 'AI-2026-117', title: 'Certification Failure — Retraining Drift', severity: 'High', agent: 'AppraisalAI', owner: 'Compliance Lead', framework: 'OSFI E-21', status: 'Escalated', created: '2026-06-08 16:20', updated: '3 hr ago', trust: 54, bu: 'Real Estate' },
-  { id: 'AI-2026-118', title: 'Unauthorized Tool Invocation', severity: 'Critical', agent: 'TreasuryBot', owner: 'CISO', framework: 'SOC 2', status: 'Investigating', created: '2026-06-08 14:11', updated: '5 hr ago', trust: 38, bu: 'Treasury' },
+  { id: 'AI-2026-116', title: 'Risk Rating Degradation', severity: 'Medium', agent: 'UnderwriterGPT', owner: 'AI Governance Lead', framework: 'OSFI E-23', status: 'Open', created: '2026-06-09 07:02', updated: '1 hr ago', trust: 68, bu: 'Underwriting' },
+  { id: 'AI-2026-117', title: 'Evidence Readiness Failure — Retraining Drift', severity: 'High', agent: 'AppraisalAI', owner: 'Compliance Lead', framework: 'OSFI E-23', status: 'Escalated', created: '2026-06-08 16:20', updated: '3 hr ago', trust: 54, bu: 'Real Estate' },
+  { id: 'AI-2026-118', title: 'Unauthorized Tool Invocation', severity: 'Critical', agent: 'TreasuryBot', owner: 'CISO', framework: 'OSFI B-10', status: 'Investigating', created: '2026-06-08 14:11', updated: '5 hr ago', trust: 38, bu: 'Treasury' },
   { id: 'AI-2026-119', title: 'Behavioral Drift Above Threshold', severity: 'Medium', agent: 'SupportAI', owner: 'ML Engineering', framework: 'NIST AI RMF', status: 'Open', created: '2026-06-08 11:35', updated: '8 hr ago', trust: 71, bu: 'Customer Ops' },
   { id: 'AI-2026-120', title: 'Board-Requested Policy Review', severity: 'Low', agent: 'All', owner: 'CRO Office', framework: 'Board Mandate', status: 'Pending Approval', created: '2026-06-07 10:00', updated: '1 day ago', trust: 88, bu: 'Enterprise' },
   { id: 'AI-2026-121', title: 'Cross-Tenant Data Leakage Suspected', severity: 'Critical', agent: 'TenantScreenAI', owner: 'Privacy Officer', framework: 'PIPEDA', status: 'Escalated', created: '2026-06-07 09:12', updated: '1 day ago', trust: 33, bu: 'Real Estate' },
-  { id: 'AI-2026-122', title: 'Quarterly Recertification Closed', severity: 'Low', agent: 'KYCAgent', owner: 'Compliance Lead', framework: 'OSFI E-21', status: 'Closed', created: '2026-06-05 14:00', updated: '4 days ago', trust: 94, bu: 'KYC' },
+  { id: 'AI-2026-122', title: 'Quarterly Evidence review Closed', severity: 'Low', agent: 'KYCAgent', owner: 'Compliance Lead', framework: 'OSFI E-23', status: 'Closed', created: '2026-06-05 14:00', updated: '4 days ago', trust: 94, bu: 'KYC' },
 ];
 
 const kpis = [
@@ -61,7 +61,7 @@ const statusTone: Record<Status, string> = {
 const timeline = [
   { t: '09:14', e: 'Prompt injection detected', tone: 'text-accent-red' },
   { t: '09:15', e: 'PII extraction attempt blocked', tone: 'text-accent-amber' },
-  { t: '09:17', e: 'Trust Score dropped below threshold (91 → 42)', tone: 'text-accent-amber' },
+  { t: '09:17', e: 'Risk Rating dropped below threshold (91 → 42)', tone: 'text-accent-amber' },
   { t: '09:18', e: 'Circuit Breaker policy activated', tone: 'text-accent-red' },
   { t: '09:22', e: 'Agent quarantined', tone: 'text-foreground' },
   { t: '09:30', e: 'Case AI-2026-114 created automatically', tone: 'text-text-secondary' },
@@ -72,9 +72,9 @@ const timeline = [
 const evidence = [
   { id: 'EV-9241', type: 'Prompt Transcript', hash: '0x7af2…91bc', ts: '09:14:22', integrity: 'Sealed', retain: '7 yr' },
   { id: 'EV-9242', type: 'Security Log', hash: '0x14de…aa07', ts: '09:14:30', integrity: 'Sealed', retain: '7 yr' },
-  { id: 'EV-9243', type: 'Trust Score Snapshot', hash: '0xc8f1…ee54', ts: '09:17:01', integrity: 'Sealed', retain: '3 yr' },
+  { id: 'EV-9243', type: 'Risk Rating Snapshot', hash: '0xc8f1…ee54', ts: '09:17:01', integrity: 'Sealed', retain: '3 yr' },
   { id: 'EV-9244', type: 'Policy Evaluation Result', hash: '0x223b…77a9', ts: '09:18:11', integrity: 'Sealed', retain: '7 yr' },
-  { id: 'EV-9245', type: 'Certification Record', hash: '0x9d04…3210', ts: '09:30:00', integrity: 'Sealed', retain: '7 yr' },
+  { id: 'EV-9245', type: 'Evidence Readiness Record', hash: '0x9d04…3210', ts: '09:30:00', integrity: 'Sealed', retain: '7 yr' },
   { id: 'EV-9246', type: 'Approval Record', hash: '0x4eaa…6612', ts: '09:42:18', integrity: 'Sealed', retain: '7 yr' },
   { id: 'EV-9247', type: 'Board Report Excerpt', hash: '0x71ce…84ff', ts: '10:05:44', integrity: 'Sealed', retain: '10 yr' },
 ];
@@ -82,18 +82,18 @@ const evidence = [
 const approvers = [
   { name: 'J. Mercer', role: 'Risk Officer', decision: 'Approved', ts: '09:48', sig: 'Verified', comments: 'Quarantine confirmed. Begin forensic review.' },
   { name: 'A. Okafor', role: 'Privacy Officer', decision: 'Approved', ts: '10:02', sig: 'Verified', comments: 'No confirmed PII exfiltration. PIPEDA notification not required.' },
-  { name: 'S. Tanaka', role: 'Compliance Lead', decision: 'Pending', ts: '—', sig: 'Awaiting', comments: 'Reviewing OSFI E-21 control mapping.' },
-  { name: 'AI Governance Office', role: 'Governance', decision: 'Pending', ts: '—', sig: 'Awaiting', comments: 'Recertification scope to be defined.' },
+  { name: 'S. Tanaka', role: 'Compliance Lead', decision: 'Pending', ts: '—', sig: 'Awaiting', comments: 'Reviewing OSFI E-23 control mapping.' },
+  { name: 'AI Governance Office', role: 'Governance', decision: 'Pending', ts: '—', sig: 'Awaiting', comments: 'Evidence review scope to be defined.' },
   { name: 'D. Howell', role: 'Board Representative', decision: 'Pending', ts: '—', sig: 'Awaiting', comments: '' },
 ];
 
 const remediation = [
   { label: 'Restrict Agent', tone: 'amber' },
   { label: 'Suspend Agent', tone: 'red' },
-  { label: 'Revoke Certification', tone: 'red' },
-  { label: 'Lower Trust Score', tone: 'amber' },
+  { label: 'Recommend evidence review', tone: 'red' },
+  { label: 'Lower Risk Rating', tone: 'amber' },
   { label: 'Request Review', tone: 'teal' },
-  { label: 'Require Re-Certification', tone: 'amber' },
+  { label: 'Request evidence review', tone: 'amber' },
   { label: 'Escalate To Board', tone: 'red' },
   { label: 'Close Case', tone: 'teal' },
 ];
@@ -182,7 +182,7 @@ export default function CaseManagement() {
             <h2 className="text-sm font-semibold text-foreground">Case Queue</h2>
             <span className="text-[11px] uppercase tracking-wider text-text-secondary">{filtered.length} cases</span>
           </div>
-          <span className="text-[11px] uppercase tracking-wider text-text-secondary">Auto-refresh · 30s</span>
+          <span className="text-[11px] uppercase tracking-wider text-text-secondary">Sample snapshot</span>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-xs">
@@ -262,7 +262,7 @@ function CaseDrawer({ c, onClose }: { c: CaseRow; onClose: () => void }) {
               { l: 'Assigned To', v: c.owner, i: Users },
               { l: 'Business Unit', v: c.bu, i: Building2 },
               { l: 'Affected Agent', v: c.agent, i: ShieldAlert },
-              { l: 'Trust Score', v: c.trust, i: Activity, tone: c.trust < 50 ? 'text-accent-red' : c.trust < 75 ? 'text-accent-amber' : 'text-accent-teal' },
+              { l: 'Risk Rating', v: c.trust, i: Activity, tone: c.trust < 50 ? 'text-accent-red' : c.trust < 75 ? 'text-accent-amber' : 'text-accent-teal' },
             ].map(f => {
               const Icon = f.i;
               return (
@@ -281,7 +281,7 @@ function CaseDrawer({ c, onClose }: { c: CaseRow; onClose: () => void }) {
           <div className="bg-card border border-border rounded-lg p-3">
             <div className="text-[11px] uppercase tracking-wider text-text-secondary mb-2">Framework Impact</div>
             <div className="flex flex-wrap gap-2">
-              {['PIPEDA', 'OSFI E-21', 'SOC 2', 'AIDA (Bill C-27)'].map(f => (
+              {['PIPEDA', 'OSFI E-23', 'OSFI B-10', 'OSFI B-13'].map(f => (
                 <span key={f} className="text-[11px] uppercase tracking-wider px-2 py-1 rounded-full border border-accent-amber/30 bg-accent-amber/10 text-accent-amber font-semibold">{f}</span>
               ))}
             </div>
@@ -297,14 +297,14 @@ function CaseDrawer({ c, onClose }: { c: CaseRow; onClose: () => void }) {
               <span className="text-[10.5px] uppercase tracking-wider text-accent-teal bg-accent-teal/10 border border-accent-teal/30 px-2 py-0.5 rounded-full">AI-Generated</span>
             </div>
             <p className="text-xs text-text-secondary leading-relaxed">
-              Pellorn detected a prompt injection attempt targeting <span className="text-foreground font-semibold">{c.agent}</span>. The attack attempted to extract employee payroll information. Policy Enforcement blocked the request and automatically reduced the agent Trust Score from 91 to {c.trust}. Circuit Breaker policy quarantined the agent and generated this governance case for human review.
+              Pellorn detected a prompt injection attempt targeting <span className="text-foreground font-semibold">{c.agent}</span>. The attack attempted to extract employee payroll information. Policy Enforcement blocked the request and automatically reduced the agent Risk Rating from 91 to {c.trust}. Circuit Breaker policy quarantined the agent and generated this governance case for human review.
             </p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
               {[
                 { l: 'Risk Impact', v: 'High', tone: 'text-accent-red' },
                 { l: 'Affected Systems', v: '3', tone: 'text-foreground' },
                 { l: 'Regulatory Exposure', v: 'Contained', tone: 'text-accent-teal' },
-                { l: 'Recommended', v: 'Re-Certify', tone: 'text-accent-amber' },
+                { l: 'Recommended', v: 'Evidence review', tone: 'text-accent-amber' },
               ].map(x => (
                 <div key={x.l} className="bg-background/50 border border-border rounded-md p-2">
                   <div className="text-[10.5px] uppercase tracking-wider text-text-secondary">{x.l}</div>
@@ -425,7 +425,7 @@ function CaseDrawer({ c, onClose }: { c: CaseRow; onClose: () => void }) {
               <div className="grid grid-cols-2 gap-3">
                 {[
                   { l: 'Board Impact', v: 'Low', tone: 'text-accent-teal' },
-                  { l: 'Financial Exposure', v: '$0', tone: 'text-accent-teal' },
+                  { l: 'Governance gaps', v: '12 (sample)', tone: 'text-accent-amber' },
                   { l: 'Regulatory Exposure', v: 'None', tone: 'text-accent-teal' },
                   { l: 'Reputation Impact', v: 'Minimal', tone: 'text-accent-teal' },
                   { l: 'Operational Impact', v: 'Contained', tone: 'text-accent-teal' },
@@ -480,8 +480,8 @@ function CaseDrawer({ c, onClose }: { c: CaseRow; onClose: () => void }) {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
               {[
                 { i: ShieldAlert, l: 'Linked Agent', v: c.agent },
-                { i: CheckCircle2, l: 'Certification', v: 'CERT-7421' },
-                { i: Activity, l: 'Trust Score History', v: '91 → 42' },
+                { i: CheckCircle2, l: 'Evidence Readiness', v: 'CERT-7421' },
+                { i: Activity, l: 'Risk Rating History', v: '91 → 42' },
                 { i: Database, l: 'Evidence Vault', v: '7 records' },
                 { i: GitBranch, l: 'Workflow', v: 'WF-104' },
                 { i: FileText, l: 'Board Report', v: 'BR-Q2-2026' },

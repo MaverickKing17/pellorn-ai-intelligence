@@ -9,7 +9,7 @@ export default function InterceptionGateway() {
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <Shield className="w-5 h-5 text-accent-teal" />
-          <h3 className="text-sm font-bold text-foreground">Real-time Interception Gateway</h3>
+          <h3 className="text-sm font-bold text-foreground">Simulated Interception Gateway</h3>
         </div>
         <span className="text-[11px] font-semibold uppercase tracking-wider text-accent-teal bg-accent-teal/10 px-2 py-0.5 rounded-full flex items-center gap-1">
           <span className="w-1.5 h-1.5 bg-accent-teal rounded-full animate-pulse-glow" />

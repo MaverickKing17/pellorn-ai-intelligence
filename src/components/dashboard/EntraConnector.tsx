@@ -28,7 +28,7 @@ const syncEntities = [
 
 const risks = [
   { signal: 'MFA Disabled', identity: 'risk.officer@northstar-demo.com', role: 'Risk Officer', severity: 'High', agent: 'ClaimsCopilot', action: 'Require MFA before approval workflow access', status: 'Open' },
-  { signal: 'Privileged Role Activation', identity: 'compliance.lead@northstar-demo.com', role: 'Compliance Lead', severity: 'Medium', agent: 'UnderwriterGPT', action: 'Review PIM activation and agent certification access', status: 'Investigating' },
+  { signal: 'Privileged Role Activation', identity: 'compliance.lead@northstar-demo.com', role: 'Compliance Lead', severity: 'Medium', agent: 'UnderwriterGPT', action: 'Review PIM activation and agent evidence readiness access', status: 'Investigating' },
   { signal: 'Inactive Owner Account', identity: 'hr.systems@northstar-demo.com', role: 'Agent Owner', severity: 'High', agent: 'PayrollAgent', action: 'Reassign ownership', status: 'Open' },
   { signal: 'Unreviewed App Consent', identity: 'ai.ops@northstar-demo.com', role: 'AI Operations', severity: 'Medium', agent: 'SupportAI', action: 'Review application permissions', status: 'Pending Review' },
 ];
@@ -36,7 +36,7 @@ const risks = [
 const ownership = [
   { agent: 'PayrollAgent', owner: 'HR Systems Lead', dept: 'HR / Operations', group: 'HR-AI-Agent-Owners', role: 'Data Processor', cert: 'Suspended', trust: 42, review: 'Required' },
   { agent: 'ClaimsCopilot', owner: 'Claims Operations Lead', dept: 'Insurance', group: 'Claims-AI-Governance', role: 'Compliance Reviewer', cert: 'Conditional', trust: 84, review: 'Due in 14 days' },
-  { agent: 'UnderwriterGPT', owner: 'VP Credit Risk', dept: 'Lending', group: 'Lending-AI-Agents', role: 'Risk Approver', cert: 'Certified', trust: 97, review: 'Complete' },
+  { agent: 'UnderwriterGPT', owner: 'VP Credit Risk', dept: 'Lending', group: 'Lending-AI-Agents', role: 'Risk Approver', cert: 'Evidence ready', trust: 97, review: 'Complete' },
   { agent: 'SupportAI', owner: 'Customer Experience Lead', dept: 'Retail Banking', group: 'Support-AI-Agent-Owners', role: 'Agent Operator', cert: 'Restricted', trust: 63, review: 'Required' },
 ];
 
@@ -54,7 +54,7 @@ const sevTone = (s: string) =>
   : 'bg-accent-teal/10 text-accent-teal border-accent-teal/30';
 
 const certTone = (s: string) =>
-  s === 'Certified' ? 'text-accent-emerald'
+  s === 'Evidence ready' ? 'text-accent-emerald'
   : s === 'Conditional' ? 'text-accent-amber'
   : s === 'Restricted' ? 'text-accent-red'
   : 'text-accent-red';
@@ -204,7 +204,7 @@ export default function EntraConnector() {
       <section className="rounded-lg border border-border bg-card">
         <div className="px-4 py-3 border-b border-border">
           <h2 className="text-sm font-semibold text-foreground">Agent Ownership Mapping</h2>
-          <p className="text-xs text-text-secondary">Human owners, Entra groups, privileged roles, and certification status.</p>
+          <p className="text-xs text-text-secondary">Human owners, Entra groups, privileged roles, and evidence readiness status.</p>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -215,8 +215,8 @@ export default function EntraConnector() {
                 <th className="text-left font-medium px-4 py-2">Department</th>
                 <th className="text-left font-medium px-4 py-2">Entra Group</th>
                 <th className="text-left font-medium px-4 py-2">Privileged Role</th>
-                <th className="text-left font-medium px-4 py-2">Certification</th>
-                <th className="text-left font-medium px-4 py-2">Trust Score</th>
+                <th className="text-left font-medium px-4 py-2">Evidence Readiness</th>
+                <th className="text-left font-medium px-4 py-2">Risk Rating</th>
                 <th className="text-left font-medium px-4 py-2">Access Review</th>
               </tr>
             </thead>
@@ -263,7 +263,7 @@ export default function EntraConnector() {
         <div className="border-t border-border p-4">
           <div className="text-xs uppercase tracking-wider text-text-secondary mb-3">Relationship Map — Example</div>
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            {['VP Credit Risk', 'Lending-AI-Agents', 'UnderwriterGPT', 'Credit Decision API / Customer Risk DB', 'Certified'].map((node, i, arr) => (
+            {['VP Credit Risk', 'Lending-AI-Agents', 'UnderwriterGPT', 'Credit Decision API / Customer Risk DB', 'Evidence ready'].map((node, i, arr) => (
               <div key={node} className="flex items-center gap-2">
                 <div className={`px-3 py-2 rounded-md border ${
                   i === 0 ? 'border-accent-teal/40 bg-accent-teal/10 text-accent-teal'

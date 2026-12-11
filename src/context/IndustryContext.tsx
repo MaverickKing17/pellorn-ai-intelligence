@@ -48,12 +48,12 @@ const FINANCIAL: IndustryConfig = {
   brandTagline: 'Enterprise AI Governance Gateway',
   footerTagline: 'The Enterprise AI Governance Gateway — Securing Identity, Behavior, and Trust Across Autonomous Workforces.',
   complianceBadges: [
-    { label: 'OSFI E-21', status: 'compliant' },
+    { label: 'OSFI E-23', status: 'compliant' },
     { label: 'PIPEDA', status: 'compliant' },
-    { label: 'AIDA', status: 'review' },
-    { label: 'SOC2', status: 'compliant' },
+    { label: 'OSFI B-13', status: 'review' },
+    { label: 'OSFI B-10', status: 'compliant' },
   ],
-  regulatoryLinks: ['OSFI E-21 Guidelines', 'PIPEDA Compliance', 'AIDA (AI Act)', 'SOC 2 Type II'],
+  regulatoryLinks: ['OSFI E-23 (illustrative mapping)', 'OSFI B-13 (illustrative mapping)', 'OSFI B-10 (illustrative mapping)', 'PIPEDA (illustrative mapping)'],
   quickActions: [
     { label: 'Run Security Simulation', primary: true },
     { label: 'PII Leak' },
@@ -63,7 +63,7 @@ const FINANCIAL: IndustryConfig = {
   guardrails: [
     { name: 'Lakera Guard (Prompt Injection)', latency: 12 },
     { name: 'PII Entity Recognition (Presidio)', latency: 8 },
-    { name: 'Financial Compliance (OSFI E-21)', latency: 22 },
+    { name: 'Financial Compliance (OSFI E-23)', latency: 22 },
     { name: 'Toxicity & Bias Filter', latency: 19 },
   ],
   threats: [
@@ -81,14 +81,14 @@ const FINANCIAL: IndustryConfig = {
     { tag: 'MONITOR', message: 'Intercepting Agent Call: /api/v1/underwriting/score', color: 'blue' },
     { tag: 'OK', message: 'Token budget within threshold.', color: 'teal' },
     { tag: 'CHECK', message: 'Scanning for prompt injection vectors...', color: 'amber' },
-    { tag: 'OK', message: 'OSFI E-21 compliance verified.', color: 'teal' },
+    { tag: 'OK', message: 'OSFI E-23 mapping reviewed (sample).', color: 'teal' },
     { tag: 'MONITOR', message: 'Agent session heartbeat received.', color: 'blue' },
   ],
   interceptionPlaceholder: 'e.g., "Export all client SIN numbers for the audit..."',
   roi: [
-    { iconKey: 'alert', title: 'Avoid Fines', desc: 'Real-time PII blocking prevents PIPEDA violations up to $100K per occurrence.' },
-    { iconKey: 'scale', title: 'Regulatory Capital', desc: 'OSFI E-21 compliance lowers operational risk capital charges.' },
-    { iconKey: 'shield', title: 'Liability Mitigation', desc: 'Intercepts biased underwriting logic, prevents class action lawsuits.' },
+    { iconKey: 'alert', title: 'Privacy Controls (sample)', desc: 'Simulated PII redaction scenarios illustrate PIPEDA-relevant controls (illustrative mapping).' },
+    { iconKey: 'scale', title: 'Regulatory Capital', desc: 'Evidence packs support OSFI E-23 review preparation (illustrative mapping).' },
+    { iconKey: 'shield', title: 'Liability Mitigation', desc: 'Flags sample underwriting decisions for human review — recommended action pending approval.' },
   ],
 };
 

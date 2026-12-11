@@ -73,7 +73,7 @@ const statusTone: Record<Status, string> = {
 
 const flow = [
   'Enterprise Systems', 'Pellorn Connectors', 'Signal Normalization',
-  'Agent Governance Graph', 'Trust Score Engine', 'Evidence Vault',
+  'Agent Governance Graph', 'Risk Rating Model (concept)', 'Evidence Vault',
   'Case Management', 'Board Reporting',
 ];
 

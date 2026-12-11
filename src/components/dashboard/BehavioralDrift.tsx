@@ -24,7 +24,7 @@ export default function BehavioralDrift() {
       {/* Header */}
       <div className="bg-card border border-border rounded-xl p-5">
         <h2 className="text-lg font-bold text-foreground mb-1">Agent Behavioral Drift Analysis</h2>
-        <p className="text-xs text-text-secondary mb-4">Real-time deviation from established behavioral baselines across your AI agent fleet.</p>
+        <p className="text-xs text-text-secondary mb-4">Simulated deviation from established behavioral baselines across your AI agent fleet.</p>
 
         <div className="flex flex-wrap gap-3 mb-4">
           <select className="bg-surface-raised border border-border text-xs text-foreground rounded-lg px-3 py-2 outline-none">

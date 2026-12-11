@@ -90,7 +90,7 @@ export const INCIDENTS: Incident[] = [
     events: [
       { time: '10:43:02', label: 'Prompt injection pattern detected', detail: 'Input matched an injection signature', tone: 'amber', actor: 'Policy engine (simulated)' },
       { time: '10:43:04', label: 'PII access attempt', detail: 'Request for SIN field · ca.pii.sin.v2', tone: 'red', actor: 'PayrollAgent' },
-      { time: '10:43:05', label: 'Trust score lowered', detail: '67 → 42 · drift threshold exceeded', tone: 'amber', actor: 'Trust scoring (simulated)' },
+      { time: '10:43:05', label: 'Risk rating lowered', detail: '67 → 42 · drift threshold exceeded', tone: 'amber', actor: 'Risk rating (simulated)' },
       { time: '10:43:06', label: 'Request blocked by policy', detail: 'Field not returned to the agent', tone: 'teal', actor: 'Policy engine (simulated)' },
       { time: '10:47:30', label: 'Case opened', detail: 'Assigned for investigation', tone: 'amber', actor: 'Governance analyst' },
     ],
@@ -104,7 +104,7 @@ export const INCIDENTS: Incident[] = [
     classification: 'Tool Use · High',
     status: 'Open',
     whatHappened: 'Risk Scoring wrote a decision to the loan system without the configured human approval step.',
-    businessImpact: 'Possible unreviewed credit decision; model risk management concern under OSFI E-23 / E-21 control mapping.',
+    businessImpact: 'Possible unreviewed credit decision; model risk management concern under OSFI E-23 control mapping.',
     recommendedResponse: 'Require human approval for decision write-backs and review the affected application.',
     owner: 'VP Credit Risk',
     outcome: 'Pending — awaiting owner review',
@@ -123,4 +123,4 @@ export const INTERVENTIONS = [
   { id: 'quarantine', label: 'Quarantine agent' },
 ] as const;
 
-export const FRAMEWORKS_MAPPED = ['OSFI E-21', 'PIPEDA', 'AIDA (proposed)', 'SOC 2'];
+export const FRAMEWORKS_MAPPED = ['OSFI E-23', 'PIPEDA', 'OSFI B-13', 'OSFI B-10'];

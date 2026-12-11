@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 
 const agents = [
   { name: 'Retail Banking Assistant', version: 'v2.4.1', provider: 'Azure OpenAI (Canada Central)', date: '2026-03-10', lastAudit: '2026-03-10', risk: 'LOW RISK', riskColor: 'text-accent-teal', status: 'ACTIVE', statusColor: 'text-accent-teal' },
-  { name: 'Claims Processing Engine', version: 'v1.9.0', provider: 'Anthropic (AWS Canada)', date: '2026-03-15', lastAudit: '2026-03-15', risk: 'MEDIUM RISK', riskColor: 'text-accent-amber', status: 'ACTIVE', statusColor: 'text-accent-teal' },
+  { name: 'Claims Processing Engine', version: 'v1.9.0', provider: 'Anthropic (sample hosting)', date: '2026-03-15', lastAudit: '2026-03-15', risk: 'MEDIUM RISK', riskColor: 'text-accent-amber', status: 'ACTIVE', statusColor: 'text-accent-teal' },
   { name: 'Underwriting Risk Model', version: 'v4.0.2', provider: 'Internal (On-Premise)', date: '2026-02-28', lastAudit: '2026-02-28', risk: 'HIGH RISK', riskColor: 'text-accent-red', status: 'REVIEW REQUIRED', statusColor: 'text-accent-amber' },
   { name: 'Fraud Detection Agent', version: 'v1.1.0', provider: 'Google Vertex AI', date: '2026-03-12', lastAudit: '2026-03-12', risk: 'LOW RISK', riskColor: 'text-accent-teal', status: 'ACTIVE', statusColor: 'text-accent-teal' },
 ];
@@ -25,7 +25,7 @@ export default function ModelInventory() {
             <Plus className="w-3 h-3 mr-1" /> Register Agent
           </Button>
         </div>
-        <p className="text-xs text-text-secondary mb-4">OSFI E-21 compliant registry of all deployed AI agents and models.</p>
+        <p className="text-xs text-text-secondary mb-4">Sample registry of AI agents and models — simulated data.</p>
 
         {/* Table */}
         <div className="overflow-x-auto">
@@ -63,7 +63,7 @@ export default function ModelInventory() {
         {/* Model Risk Assessment */}
         <div className="bg-card border border-border rounded-xl p-5">
           <h3 className="text-sm font-bold text-foreground mb-1">Model Risk Assessment</h3>
-          <p className="text-[11px] text-text-secondary mb-4">Automated OSFI E-21 scoring for your entire AI portfolio.</p>
+          <p className="text-[11px] text-text-secondary mb-4">Automated OSFI E-23 scoring for your entire AI portfolio.</p>
           <div className="space-y-3">
             {riskScores.map((s, i) => (
               <div key={i}>
@@ -87,7 +87,7 @@ export default function ModelInventory() {
             <StatCard label="Total Agents" value="12" color="text-foreground" />
             <StatCard label="High Risk" value="1" color="text-accent-red" />
             <StatCard label="Pending Audit" value="2" color="text-accent-amber" />
-            <StatCard label="Compliant" value="9" color="text-accent-teal" />
+            <StatCard label="Evidence ready (sample)" value="9" color="text-accent-teal" />
           </div>
         </div>
       </div>

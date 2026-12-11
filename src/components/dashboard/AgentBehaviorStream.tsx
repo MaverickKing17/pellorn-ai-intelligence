@@ -27,7 +27,7 @@ export default function AgentBehaviorStream() {
         </div>
         <span className="text-[11px] font-semibold uppercase tracking-wider text-accent-teal bg-accent-teal/10 px-2 py-0.5 rounded-full flex items-center gap-1">
           <span className="w-1.5 h-1.5 bg-accent-teal rounded-full animate-pulse-glow" />
-          Live Feed
+          Simulated Feed
         </span>
       </div>
 

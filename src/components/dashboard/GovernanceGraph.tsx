@@ -35,8 +35,8 @@ const kindStyle: Record<NodeKind, { icon: typeof Users; fill: string; ring: stri
   agent:       { icon: Bot,         fill: 'hsl(152 70% 45% / 0.18)', ring: 'hsl(152 70% 50%)',  text: 'text-emerald-300',   label: 'AI Agent' },
   app:         { icon: Cpu,         fill: 'hsl(220 15% 60% / 0.15)', ring: 'hsl(220 15% 70%)',  text: 'text-text-secondary', label: 'Application' },
   data:        { icon: Database,    fill: 'hsl(220 15% 50% / 0.18)', ring: 'hsl(220 15% 65%)',  text: 'text-text-secondary', label: 'Data Source' },
-  trust:       { icon: Award,       fill: 'hsl(175 75% 45% / 0.18)', ring: 'hsl(175 75% 50%)',  text: 'text-teal-300',      label: 'Trust Score' },
-  cert:        { icon: BadgeCheck,  fill: 'hsl(175 75% 45% / 0.15)', ring: 'hsl(175 75% 55%)',  text: 'text-teal-200',      label: 'Certification' },
+  trust:       { icon: Award,       fill: 'hsl(175 75% 45% / 0.18)', ring: 'hsl(175 75% 50%)',  text: 'text-teal-300',      label: 'Risk Rating' },
+  cert:        { icon: BadgeCheck,  fill: 'hsl(175 75% 45% / 0.15)', ring: 'hsl(175 75% 55%)',  text: 'text-teal-200',      label: 'Evidence Readiness' },
   evidence:    { icon: Archive,     fill: 'hsl(270 70% 60% / 0.18)', ring: 'hsl(270 70% 65%)',  text: 'text-purple-300',    label: 'Evidence' },
   case:        { icon: Briefcase,   fill: 'hsl(38 92% 55% / 0.18)',  ring: 'hsl(38 92% 60%)',   text: 'text-accent-amber',  label: 'Case' },
   risk:        { icon: AlertTriangle, fill: 'hsl(0 75% 55% / 0.18)', ring: 'hsl(0 75% 60%)',    text: 'text-accent-red',    label: 'Risk Signal' },
@@ -69,7 +69,7 @@ const baseNodes: GNode[] = [
   { id: 'h-vp',    label: 'VP Credit Risk',      sub: 'J. Mercer',         kind: 'human',      x: 90,  y: 90,  meta: 'Owner · Privileged' },
   { id: 'd-lend',  label: 'Lending Department',  sub: '142 staff',         kind: 'department', x: 260, y: 90 },
   { id: 'g-lend',  label: 'Lending-AI-Agents',   sub: 'Entra Group',       kind: 'group',      x: 430, y: 90 },
-  { id: 'a-und',   label: 'UnderwriterGPT',      sub: 'Production · v3.4', kind: 'agent',      x: 620, y: 200, meta: 'Certified · Trust 97' },
+  { id: 'a-und',   label: 'UnderwriterGPT',      sub: 'Sample agent', kind: 'agent',      x: 620, y: 200, meta: 'Evidence ready · Trust 97' },
 
   // Apps + data
   { id: 'ap-cred', label: 'Credit Decision API', sub: 'Internal',          kind: 'app',        x: 850, y: 110 },
@@ -78,17 +78,17 @@ const baseNodes: GNode[] = [
   { id: 'ds-bur',  label: 'Bureau Cache',        sub: 'Encrypted',         kind: 'data',       x: 1060, y: 200 },
 
   // Governance artifacts for UnderwriterGPT
-  { id: 't-und',   label: 'Trust Score 97',      sub: 'Identity · Behavior', kind: 'trust',    x: 620, y: 360 },
-  { id: 'c-und',   label: 'Certified',           sub: 'OSFI E-21',         kind: 'cert',       x: 470, y: 360 },
+  { id: 't-und',   label: 'Risk Rating 97',      sub: 'Identity · Behavior', kind: 'trust',    x: 620, y: 360 },
+  { id: 'c-und',   label: 'Evidence ready',           sub: 'OSFI E-23',         kind: 'cert',       x: 470, y: 360 },
   { id: 'e-und',   label: 'Evidence Package',    sub: '12 artifacts',      kind: 'evidence',   x: 770, y: 360 },
-  { id: 'r-osfi',  label: 'OSFI E-21',           sub: 'Regulator',         kind: 'regulation', x: 320, y: 360 },
+  { id: 'r-osfi',  label: 'OSFI E-23',           sub: 'Regulator',         kind: 'regulation', x: 320, y: 360 },
 
   // At-risk path — PayrollAgent
   { id: 'h-hr',    label: 'HR Systems Lead',     sub: 'M. Chen',           kind: 'human',      x: 90,  y: 500 },
   { id: 'd-hr',    label: 'HR Department',       sub: '78 staff',          kind: 'department', x: 260, y: 500 },
   { id: 'a-pay',   label: 'PayrollAgent',        sub: 'Quarantined',       kind: 'agent',      x: 470, y: 550, meta: 'Trust 42' },
   { id: 'ds-pay',  label: 'Payroll Database',    sub: 'PII · Restricted',  kind: 'data',       x: 700, y: 600 },
-  { id: 't-pay',   label: 'Trust Score 42',      sub: 'Degraded',          kind: 'trust',      x: 700, y: 500 },
+  { id: 't-pay',   label: 'Risk Rating 42',      sub: 'Degraded',          kind: 'trust',      x: 700, y: 500 },
   { id: 'rk-pi',   label: 'Prompt Injection',    sub: '09:14 UTC',         kind: 'risk',       x: 900, y: 530 },
   { id: 'cs-114',  label: 'Case AI-2026-114',    sub: 'Investigating',     kind: 'case',       x: 1080, y: 560 },
   { id: 'c-sus',   label: 'Cert Suspended',      sub: 'Pending review',    kind: 'cert',       x: 470, y: 650 },
@@ -136,15 +136,15 @@ const trustContributors = [
 ];
 
 const simulations = [
-  { id: 'trust', q: 'Trust Score drops below 70?', impact: '14 agents flagged · 3 cases auto-opened · Board notification triggered' },
-  { id: 'owner', q: 'Owner account disabled?', impact: '7 agents orphaned · Access review launched · 2 certifications paused' },
-  { id: 'cert',  q: 'Agent certification expires?', impact: 'Production gate blocks · Evidence sealed · Recertification workflow' },
+  { id: 'trust', q: 'Risk Rating drops below 70?', impact: '14 agents flagged · 3 cases auto-opened · Board notification triggered' },
+  { id: 'owner', q: 'Owner account disabled?', impact: '7 agents orphaned · Access review launched · 2 evidence reviews paused' },
+  { id: 'cert',  q: 'Agent evidence readiness expires?', impact: 'Deployment gate (design target) · Evidence sealed · Evidence review workflow' },
   { id: 'pi',    q: 'Prompt injection occurs?', impact: 'Circuit breaker · Agent quarantined · PIPEDA notification path armed' },
 ];
 
 const insights = [
-  '27 high-risk governance relationships identified across 9 business units.',
-  '4 agent certifications expired within the last 30 days — 2 awaiting recertification.',
+  '27 high-risk governance relationships identified across 6 business units.',
+  '4 agent evidence reviews expired within the last 30 days — 2 awaiting evidence review.',
   '3 privileged ownership paths exceeded policy thresholds; auto-escalated to CRO.',
   'Estimated regulatory exposure reduced by 14% following Q2 remediation cycle.',
 ];
@@ -376,21 +376,21 @@ export default function GovernanceGraph() {
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <Stat k="Owner" v="VP Credit Risk" />
                     <Stat k="Department" v="Lending" />
-                    <Stat k="Trust Score" v="97" tone="text-emerald-300" />
-                    <Stat k="Certification" v="Certified" tone="text-teal-300" />
+                    <Stat k="Risk Rating" v="97" tone="text-emerald-300" />
+                    <Stat k="Evidence Readiness" v="Evidence ready" tone="text-teal-300" />
                     <Stat k="Applications" v="4" />
                     <Stat k="Data Sources" v="7" />
                     <Stat k="Evidence Packages" v="12" />
                     <Stat k="Open Cases" v="0" tone="text-emerald-300" />
-                    <Stat k="Compliance" v="Compliant" tone="text-emerald-300" />
+                    <Stat k="Compliance" v="Mapped (illustrative)" tone="text-emerald-300" />
                     <Stat k="Last Review" v="12 days ago" />
                   </div>
                 ) : selectedNode.kind === 'agent' && selectedNode.id === 'a-pay' ? (
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <Stat k="Owner" v="HR Systems Lead" />
                     <Stat k="Department" v="HR" />
-                    <Stat k="Trust Score" v="42" tone="text-accent-red" />
-                    <Stat k="Certification" v="Suspended" tone="text-accent-red" />
+                    <Stat k="Risk Rating" v="42" tone="text-accent-red" />
+                    <Stat k="Evidence Readiness" v="Suspended" tone="text-accent-red" />
                     <Stat k="Status" v="Quarantined" tone="text-accent-amber" />
                     <Stat k="Open Cases" v="1 (Critical)" tone="text-accent-red" />
                     <Stat k="Regulation" v="PIPEDA" />
@@ -406,7 +406,7 @@ export default function GovernanceGraph() {
                   <ActionBtn icon={Briefcase} label="Create Governance Case" onClick={() => toastAction('Case draft created')} />
                   <ActionBtn icon={Archive}   label="Generate Evidence Package" onClick={() => toastAction('Evidence package generated · SHA-256 sealed')} />
                   <ActionBtn icon={KeyRound}  label="Launch Access Review" onClick={() => toastAction('Access review launched to Entra')} />
-                  <ActionBtn icon={BadgeCheck} label="Open Certification Workflow" onClick={() => toastAction('Certification workflow opened')} />
+                  <ActionBtn icon={BadgeCheck} label="Open Evidence Readiness Workflow" onClick={() => toastAction('Evidence Readiness workflow opened')} />
                 </div>
               </div>
             </div>
@@ -459,7 +459,7 @@ export default function GovernanceGraph() {
             <div className="grid grid-cols-2 gap-2 text-xs">
               <RiskCell k="Risk Source"      v="Stolen credentials · MFA disabled" tone="text-accent-red" />
               <RiskCell k="Affected Assets"  v="1 agent · 3 systems · 1 PII store" />
-              <RiskCell k="Potential Impact" v="PII disclosure · Regulatory fine $0.4–1.2M" tone="text-accent-amber" />
+              <RiskCell k="Potential Impact" v="PII disclosure · Gap identified (sample)" tone="text-accent-amber" />
               <RiskCell k="Recommended"      v="Quarantine agent · Force MFA · Open case" tone="text-accent-teal" />
             </div>
           </div>
@@ -490,11 +490,11 @@ export default function GovernanceGraph() {
           </div>
         </div>
 
-        {/* Trust Score Dependency */}
+        {/* Risk Rating Dependency */}
         <div className="bg-card border border-border rounded-lg">
           <div className="flex items-center gap-2 px-4 py-2.5 border-b border-border">
             <Award className="w-4 h-4 text-teal-300" />
-            <h3 className="text-sm font-medium">Trust Score Dependency</h3>
+            <h3 className="text-sm font-medium">Risk Rating Dependency</h3>
             <span className="ml-auto text-[11px] text-text-secondary">UnderwriterGPT · 97</span>
           </div>
           <div className="p-4 space-y-2">
@@ -522,10 +522,10 @@ export default function GovernanceGraph() {
           <div className="p-4 space-y-2 text-xs">
             {[
               { agent: 'ClaimsCopilot',   reg: 'PIPEDA',    ev: 'EV-9244 · sealed',  case: 'AI-2026-115', tone: 'text-accent-amber' },
-              { agent: 'UnderwriterGPT',  reg: 'OSFI E-21', ev: 'EV-9112 · sealed',  case: '—',           tone: 'text-emerald-300' },
+              { agent: 'UnderwriterGPT',  reg: 'OSFI E-23', ev: 'EV-9112 · sealed',  case: '—',           tone: 'text-emerald-300' },
               { agent: 'PayrollAgent',    reg: 'PIPEDA',    ev: 'EV-9247 · sealed',  case: 'AI-2026-114', tone: 'text-accent-red' },
-              { agent: 'TreasuryBot',     reg: 'SOC 2',     ev: 'EV-9301 · sealed',  case: 'AI-2026-118', tone: 'text-accent-red' },
-              { agent: 'KYCAgent',        reg: 'AIDA',      ev: 'EV-9388 · sealed',  case: '—',           tone: 'text-emerald-300' },
+              { agent: 'TreasuryBot',     reg: 'OSFI B-10',     ev: 'EV-9301 · sealed',  case: 'AI-2026-118', tone: 'text-accent-red' },
+              { agent: 'KYCAgent',        reg: 'OSFI B-13',      ev: 'EV-9388 · sealed',  case: '—',           tone: 'text-emerald-300' },
             ].map(r => (
               <div key={r.agent} className="grid grid-cols-[1.2fr_0.8fr_1.2fr_0.8fr] gap-2 items-center py-1.5 border-b border-border/50 last:border-0">
                 <span className="text-foreground flex items-center gap-1.5"><Bot className="w-3 h-3 text-emerald-300" />{r.agent}</span>

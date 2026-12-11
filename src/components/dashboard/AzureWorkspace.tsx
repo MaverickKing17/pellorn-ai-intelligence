@@ -243,7 +243,7 @@ function ComplianceCard() {
   const dash = (pct / 100) * c;
   return (
     <CardShell>
-      <CardHeader icon={Scale} title="OSFI E-21 / Compliance Mapping" />
+      <CardHeader icon={Scale} title="OSFI E-23 / Compliance Mapping" />
 
       <div className="flex items-center gap-5 mb-4">
         <div className="relative w-28 h-28 shrink-0">
@@ -279,8 +279,8 @@ function ComplianceCard() {
       <div className="space-y-2 mb-4">
         <Row icon={CheckCircle2} iconClass="text-emerald-400" tone="emerald">
           <div className="flex-1">
-            <p className="text-xs text-slate-200">OSFI E-21 (Sec 4.2) — Model Risk Mgmt</p>
-            <p className="text-[11px] font-mono text-emerald-300/80">98% · Ready to certify</p>
+            <p className="text-xs text-slate-200">OSFI E-23 (Sec 4.2) — Model Risk Mgmt</p>
+            <p className="text-[11px] font-mono text-emerald-300/80">Evidence readiness (sample)</p>
           </div>
         </Row>
         <Row icon={AlertOctagon} iconClass="text-amber-400" tone="amber">
@@ -291,7 +291,7 @@ function ComplianceCard() {
         </Row>
         <Row icon={CheckCircle2} iconClass="text-emerald-400" tone="emerald">
           <div className="flex-1">
-            <p className="text-xs text-slate-200">AIDA (Bill C-27) — Audit Trails</p>
+            <p className="text-xs text-slate-200">OSFI B-13 — Audit Trails</p>
             <p className="text-[11px] font-mono text-emerald-300/80">Audit-Ready Logs (OK)</p>
           </div>
         </Row>
