@@ -12,7 +12,7 @@ interface SidebarProps {
 
 export default function Sidebar({ open, onClose }: SidebarProps) {
   const [pipeda, setPipeda] = useState(true);
-  const [aida, setAida] = useState(true);
+  const [b13, setB13] = useState(true);
   const [crossBorder, setCrossBorder] = useState(false);
 
   return (
@@ -77,12 +77,12 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
                     />
                     <PresetRow
                       title="OSFI B-13"
-                      subtitle="Federal Artificial Intelligence & Data Act"
-                      checked={aida} onChange={setAida}
+                      subtitle="Technology & Cyber Risk (control mapping)"
+                      checked={b13} onChange={setB13}
                     />
                     <PresetRow
                       title="Cross-Border Data Residency Safeguard"
-                      subtitle="Blocks payloads leaving Canadian sovereign zones"
+                      subtitle="Design target: flag cross-border data flows for human review"
                       checked={crossBorder} onChange={setCrossBorder}
                     />
                   </div>

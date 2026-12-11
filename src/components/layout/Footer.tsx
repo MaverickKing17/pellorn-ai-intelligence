@@ -1,5 +1,4 @@
 import { Shield } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 
 export default function Footer() {
   return (
@@ -14,27 +13,24 @@ export default function Footer() {
         </div>
         <div>
           <h4 className="text-[11px] uppercase tracking-widest text-text-secondary mb-3">Regulatory Frameworks</h4>
-          <ul className="space-y-1.5 text-xs text-accent-blue">
+          <ul className="space-y-1.5 text-xs text-text-secondary">
             {['OSFI E-23 Model Risk', 'OSFI B-13 Technology & Cyber Risk', 'OSFI B-10 Third-Party Risk', 'PIPEDA'].map(link => (
-              <li key={link} className="hover:underline cursor-pointer">{link}</li>
+              <li key={link}>{link}</li>
             ))}
           </ul>
         </div>
         <div>
           <h4 className="text-[11px] uppercase tracking-widest text-text-secondary mb-3">Security Resources</h4>
-          <ul className="space-y-1.5 text-xs text-accent-blue">
-            <li className="hover:underline cursor-pointer">Threat Intelligence</li>
-            <li className="hover:underline cursor-pointer">Incident Response</li>
-            <li className="hover:underline cursor-pointer">AI Risk Framework</li>
-            <li className="hover:underline cursor-pointer">Documentation</li>
+          <ul className="space-y-1.5 text-xs text-text-secondary">
+            <li>Threat Intelligence</li>
+            <li>Incident Response</li>
+            <li>AI Risk Framework</li>
+            <li>Documentation</li>
           </ul>
         </div>
         <div>
-          <h4 className="text-[11px] uppercase tracking-widest text-text-secondary mb-3">Enterprise Support</h4>
-          <p className="text-xs text-text-secondary mb-3">Design partner inquiries</p>
-          <Button size="sm" className="bg-accent-teal hover:bg-accent-teal-lt text-foreground text-xs h-8">
-            Contact
-          </Button>
+          <h4 className="text-[11px] uppercase tracking-widest text-text-secondary mb-3">Design Partners</h4>
+          <p className="text-xs text-text-secondary">Design partner inquiries — prototype preview. Contact details to be added.</p>
         </div>
       </div>
     </footer>
