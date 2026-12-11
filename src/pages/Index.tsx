@@ -50,7 +50,7 @@ const tabGroups: { label: string; tabs: TabDef[] }[] = [
   {
     label: 'Assurance',
     tabs: [
-      { id: 'agent-certification', label: 'Agent Certification', icon: BadgeCheck },
+      { id: 'agent-certification', label: 'Evidence Readiness (sample)', icon: BadgeCheck },
       { id: 'evidence-vault', label: 'Evidence Vault', icon: Archive },
       { id: 'governance-workflows', label: 'Governance Workflows', icon: Workflow },
       { id: 'policy-engine', label: 'Policy Enforcement', icon: ShieldAlert },
@@ -60,7 +60,7 @@ const tabGroups: { label: string; tabs: TabDef[] }[] = [
   {
     label: 'Monitoring',
     tabs: [
-      { id: 'threat-feed', label: 'Live Threat Feed', icon: Radio },
+      { id: 'threat-feed', label: 'Simulated Threat Scenarios', icon: Radio },
       { id: 'behavioral-drift', label: 'Behavioral Drift', icon: Activity },
       { id: 'red-team', label: 'Red Team Sandbox', icon: FlaskConical },
       { id: 'digital-twin', label: 'Digital Twin', icon: TrendingUp, badge: 'Beta' },

@@ -74,7 +74,7 @@ function riskBadge(r: AgentCard['risk']) {
   return map[r];
 }
 
-export default function AgentEvidence Readiness() {
+export default function AgentCertification() {
   const [selected, setSelected] = useState<AgentCard | null>(null);
   const [decisions, setDecisions] = useState<{ ts: string; agent: string; action: string }[]>([]);
 
@@ -88,7 +88,7 @@ export default function AgentEvidence Readiness() {
       {/* Header */}
       <div className="flex items-end justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-xl font-bold text-foreground">Agent Evidence Readiness Workflow</h1>
+          <h1 className="text-xl font-bold text-foreground">Evidence Readiness (sample)</h1>
           <p className="text-xs text-text-secondary mt-1">
             Evidence-backed agent evidence readiness across security, compliance, and risk lines of defense.
             <span className="ml-2 text-[11px] uppercase tracking-wider text-accent-amber/80">Simulation Data</span>
